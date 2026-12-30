@@ -4,6 +4,15 @@
 
 Panduan mengedit sendiri melalui VS Code, menjalankan proyek, dan menyimpan perubahan ke GitHub tersedia di [DEVELOPMENT.md](./DEVELOPMENT.md).
 
+## Supabase dan Vercel
+
+1. Buat atau pilih proyek Supabase. Salin connection string PostgreSQL dari dashboard proyek ke `SUPABASE_DATABASE_URL` dalam `.env.local`.
+2. Jalankan `npm run seed:supabase` untuk membuat tabel dan mengimpor konten awal. Baris yang sudah ada dipertahankan.
+3. Jalankan `npm run dev`. Saat URL database tersedia, situs membaca konten dari tabel `portfolio.projects` dan `portfolio.site_profile`. Tanpa URL, situs tetap memakai Sanity jika dikonfigurasi, atau data lokal.
+4. Di Vercel, impor repository ini sebagai proyek Next.js. Tambahkan `SUPABASE_DATABASE_URL` dan `NEXT_PUBLIC_SITE_URL` dengan alamat situs produksi pada environment proyek, lalu deploy.
+
+Kolom `data` berisi konten JSON. Ubah judul dan media di JSON, serta gunakan kolom `slug`, `published`, dan `sort_order` untuk URL, visibilitas, dan urutan. Studio Sanity tetap tersedia untuk mode Sanity. Saat Supabase aktif, perubahan Studio tidak mengubah konten yang ditampilkan.
+
 A responsive Next.js App Router portfolio with a retro scrapbook interface, searchable project archive, individual project pages and Sanity Studio integration.
 
 ## Run locally

@@ -18,8 +18,13 @@ const projectQuery = `*[_type == "project" && published == true && !(_id in path
 export async function getProjects(): Promise<Project[]> {
   const db = getDatabase();
   if (db) {
-    const rows = await db`select id, slug, published, sort_order, data from portfolio.projects where published = true order by sort_order asc, id asc`;
-    return normalizeProjects(rows.map(row => ({...row.data, id:row.id, slug:row.slug, published:row.published, order:row.sort_order}) as Project));
+    try {
+      const rows = await db`select id, slug, published, sort_order, data from portfolio.projects where published = true order by sort_order asc, id asc`;
+      return normalizeProjects(rows.map(row => ({...row.data, id:row.id, slug:row.slug, published:row.published, order:row.sort_order}) as Project));
+    } catch {
+      console.error("Portfolio database unavailable; using bundled projects.");
+      return normalizeProjects(seed as Project[]);
+    }
   }
   if (!client) return normalizeProjects(seed as Project[]);
   return normalizeProjects(await client.fetch<Project[]>(projectQuery));
@@ -28,8 +33,12 @@ export async function getProfile(): Promise<Profile> {
   let profile: Profile = defaultProfile;
   const db = getDatabase();
   if (db) {
-    const rows = await db`select data from portfolio.site_profile where id = 'site' limit 1`;
-    profile = rows[0] ? rows[0].data as Profile : defaultProfile;
+    try {
+      const rows = await db`select data from portfolio.site_profile where id = 'site' limit 1`;
+      profile = rows[0] ? rows[0].data as Profile : defaultProfile;
+    } catch {
+      console.error("Portfolio database unavailable; using bundled profile.");
+    }
   } else if (client) {
     const published = await client.fetch<Profile | null>(`*[_type == "siteProfile" && !(_id in path("drafts.**"))][0]{
       name, profession, intro, about, education, interests, skills, tools, socials, "photo":photo.asset->url,

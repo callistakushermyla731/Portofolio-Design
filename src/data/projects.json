@@ -1,0 +1,970 @@
+[
+  {
+    "id": "a002",
+    "title": "BEN Carnival SMAN 3 Blitar — Digital Banner Design",
+    "slug": "ben-carnival",
+    "category": "Poster & Banner",
+    "source": "Event Project",
+    "organization": "BEN Carnival SMAN 3 Blitar",
+    "media": [
+      {
+        "src": "/assets/a002.webp",
+        "alt": "BEN Carnival SMAN 3 Blitar — Digital Banner Design — BANNER BEN LAMPUNG SMAGA.png",
+        "kind": "image"
+      }
+    ],
+    "featured": true,
+    "published": true,
+    "order": 0
+  },
+  {
+    "id": "a003",
+    "title": "Campus Expo — Main Banner",
+    "slug": "campus-expo",
+    "category": "Event Visual Design",
+    "source": "Organization",
+    "organization": "Campus Expo SMAN 3 Blitar",
+    "media": [
+      {
+        "src": "/assets/a003.webp",
+        "alt": "Campus Expo — Main Banner — BANNER UTAMA smagacamp.png",
+        "kind": "image"
+      }
+    ],
+    "featured": true,
+    "published": true,
+    "order": 1,
+    "year": "2026"
+  },
+  {
+    "id": "a044",
+    "title": "PL FM — Seminar Background",
+    "slug": "pl-fm",
+    "category": "Event Visual Design",
+    "source": "Organization",
+    "organization": "UKM Radio PL FM Politeknik Negeri Malang",
+    "media": [
+      {
+        "src": "/assets/a044.webp",
+        "alt": "PL FM — Seminar Background — PL FM - BACKGROUND TM SEMKOM.png",
+        "kind": "image"
+      }
+    ],
+    "featured": true,
+    "published": true,
+    "order": 2
+  },
+  {
+    "id": "a024",
+    "title": "OSSAGA — Dies Natalis Main Banner",
+    "slug": "ossaga",
+    "category": "Poster & Banner",
+    "source": "Organization",
+    "organization": "OSIS SMAN 3 Blitar",
+    "media": [
+      {
+        "src": "/assets/a024.webp",
+        "alt": "OSSAGA — Dies Natalis Main Banner — Banner Utama DN28.png",
+        "kind": "image"
+      }
+    ],
+    "featured": false,
+    "published": true,
+    "order": 3
+  },
+  {
+    "id": "a010",
+    "title": "HIMO — Instagram Borders",
+    "slug": "himo",
+    "category": "Social Media Design",
+    "source": "Organization",
+    "organization": "HIMO SMA Blitar Raya",
+    "media": [
+      {
+        "src": "/assets/a010.webp",
+        "alt": "HIMO — Instagram Borders — border igs HIMO OPREC.png",
+        "kind": "image"
+      }
+    ],
+    "featured": false,
+    "published": true,
+    "order": 4,
+    "year": "2025"
+  },
+  {
+    "id": "a004",
+    "title": "CAMPUS EXPO — BOOKLET SMAGACAMP 2026",
+    "slug": "campus-expo-booklet-smagacamp-2026",
+    "category": "Presentation Design",
+    "source": "Organization",
+    "organization": "Campus Expo SMAN 3 Blitar",
+    "media": [
+      {
+        "src": "/assets/a004-1.webp",
+        "alt": "CAMPUS EXPO — BOOKLET SMAGACAMP 2026 — Booklet SMAGACAMP 2026.pdf · a004-1.webp",
+        "kind": "image"
+      },
+      {
+        "src": "/assets/a004-2.webp",
+        "alt": "CAMPUS EXPO — BOOKLET SMAGACAMP 2026 — Booklet SMAGACAMP 2026.pdf · a004-2.webp",
+        "kind": "image"
+      },
+      {
+        "src": "/assets/a004-3.webp",
+        "alt": "CAMPUS EXPO — BOOKLET SMAGACAMP 2026 — Booklet SMAGACAMP 2026.pdf · a004-3.webp",
+        "kind": "image"
+      },
+      {
+        "src": "/assets/a004-4.webp",
+        "alt": "CAMPUS EXPO — BOOKLET SMAGACAMP 2026 — Booklet SMAGACAMP 2026.pdf · a004-4.webp",
+        "kind": "image"
+      },
+      {
+        "src": "/assets/a004-5.webp",
+        "alt": "CAMPUS EXPO — BOOKLET SMAGACAMP 2026 — Booklet SMAGACAMP 2026.pdf · a004-5.webp",
+        "kind": "image"
+      },
+      {
+        "src": "/assets/a004-6.webp",
+        "alt": "CAMPUS EXPO — BOOKLET SMAGACAMP 2026 — Booklet SMAGACAMP 2026.pdf · a004-6.webp",
+        "kind": "image"
+      },
+      {
+        "src": "/assets/a004-7.webp",
+        "alt": "CAMPUS EXPO — BOOKLET SMAGACAMP 2026 — Booklet SMAGACAMP 2026.pdf · a004-7.webp",
+        "kind": "image"
+      },
+      {
+        "src": "/assets/a004-8.webp",
+        "alt": "CAMPUS EXPO — BOOKLET SMAGACAMP 2026 — Booklet SMAGACAMP 2026.pdf · a004-8.webp",
+        "kind": "image"
+      },
+      {
+        "src": "/assets/a004-9.webp",
+        "alt": "CAMPUS EXPO — BOOKLET SMAGACAMP 2026 — Booklet SMAGACAMP 2026.pdf · a004-9.webp",
+        "kind": "image"
+      },
+      {
+        "src": "/assets/a004-10.webp",
+        "alt": "CAMPUS EXPO — BOOKLET SMAGACAMP 2026 — Booklet SMAGACAMP 2026.pdf · a004-10.webp",
+        "kind": "image"
+      },
+      {
+        "src": "/assets/a004-11.webp",
+        "alt": "CAMPUS EXPO — BOOKLET SMAGACAMP 2026 — Booklet SMAGACAMP 2026.pdf · a004-11.webp",
+        "kind": "image"
+      },
+      {
+        "src": "/assets/a004-12.webp",
+        "alt": "CAMPUS EXPO — BOOKLET SMAGACAMP 2026 — Booklet SMAGACAMP 2026.pdf · a004-12.webp",
+        "kind": "image"
+      },
+      {
+        "src": "/assets/a004-13.webp",
+        "alt": "CAMPUS EXPO — BOOKLET SMAGACAMP 2026 — Booklet SMAGACAMP 2026.pdf · a004-13.webp",
+        "kind": "image"
+      },
+      {
+        "src": "/assets/a004-14.webp",
+        "alt": "CAMPUS EXPO — BOOKLET SMAGACAMP 2026 — Booklet SMAGACAMP 2026.pdf · a004-14.webp",
+        "kind": "image"
+      },
+      {
+        "src": "/assets/a004-15.webp",
+        "alt": "CAMPUS EXPO — BOOKLET SMAGACAMP 2026 — Booklet SMAGACAMP 2026.pdf · a004-15.webp",
+        "kind": "image"
+      },
+      {
+        "src": "/assets/a004-16.webp",
+        "alt": "CAMPUS EXPO — BOOKLET SMAGACAMP 2026 — Booklet SMAGACAMP 2026.pdf · a004-16.webp",
+        "kind": "image"
+      }
+    ],
+    "featured": false,
+    "published": true,
+    "order": 5,
+    "year": "2026"
+  },
+  {
+    "id": "a005",
+    "title": "CAMPUS EXPO — Feed ANOUNCE SMAGACAMP 26",
+    "slug": "campus-expo-feed-anounce-smagacamp-26",
+    "category": "Social Media Design",
+    "source": "Organization",
+    "organization": "Campus Expo SMAN 3 Blitar",
+    "media": [
+      {
+        "src": "/assets/a005.webp",
+        "alt": "CAMPUS EXPO — Feed ANOUNCE SMAGACAMP 26 — CAMPUS EXPO - Feed ANOUNCE SMAGACAMP 26.png",
+        "kind": "image"
+      }
+    ],
+    "featured": false,
+    "published": true,
+    "order": 6
+  },
+  {
+    "id": "a006",
+    "title": "CAMPUS EXPO — FEEDS PANITIA REVEAL",
+    "slug": "campus-expo-feeds-panitia-reveal",
+    "category": "Social Media Design",
+    "source": "Organization",
+    "organization": "Campus Expo SMAN 3 Blitar",
+    "media": [
+      {
+        "src": "/assets/a006-1.webp",
+        "alt": "CAMPUS EXPO — FEEDS PANITIA REVEAL — CAMPUS EXPO - FEEDS PANITIA REVEAL.pdf · a006-1.webp",
+        "kind": "image"
+      },
+      {
+        "src": "/assets/a006-2.webp",
+        "alt": "CAMPUS EXPO — FEEDS PANITIA REVEAL — CAMPUS EXPO - FEEDS PANITIA REVEAL.pdf · a006-2.webp",
+        "kind": "image"
+      },
+      {
+        "src": "/assets/a006-3.webp",
+        "alt": "CAMPUS EXPO — FEEDS PANITIA REVEAL — CAMPUS EXPO - FEEDS PANITIA REVEAL.pdf · a006-3.webp",
+        "kind": "image"
+      },
+      {
+        "src": "/assets/a006-4.webp",
+        "alt": "CAMPUS EXPO — FEEDS PANITIA REVEAL — CAMPUS EXPO - FEEDS PANITIA REVEAL.pdf · a006-4.webp",
+        "kind": "image"
+      },
+      {
+        "src": "/assets/a006-5.webp",
+        "alt": "CAMPUS EXPO — FEEDS PANITIA REVEAL — CAMPUS EXPO - FEEDS PANITIA REVEAL.pdf · a006-5.webp",
+        "kind": "image"
+      },
+      {
+        "src": "/assets/a006-6.webp",
+        "alt": "CAMPUS EXPO — FEEDS PANITIA REVEAL — CAMPUS EXPO - FEEDS PANITIA REVEAL.pdf · a006-6.webp",
+        "kind": "image"
+      },
+      {
+        "src": "/assets/a006-7.webp",
+        "alt": "CAMPUS EXPO — FEEDS PANITIA REVEAL — CAMPUS EXPO - FEEDS PANITIA REVEAL.pdf · a006-7.webp",
+        "kind": "image"
+      },
+      {
+        "src": "/assets/a006-8.webp",
+        "alt": "CAMPUS EXPO — FEEDS PANITIA REVEAL — CAMPUS EXPO - FEEDS PANITIA REVEAL.pdf · a006-8.webp",
+        "kind": "image"
+      },
+      {
+        "src": "/assets/a006-9.webp",
+        "alt": "CAMPUS EXPO — FEEDS PANITIA REVEAL — CAMPUS EXPO - FEEDS PANITIA REVEAL.pdf · a006-9.webp",
+        "kind": "image"
+      },
+      {
+        "src": "/assets/a006-10.webp",
+        "alt": "CAMPUS EXPO — FEEDS PANITIA REVEAL — CAMPUS EXPO - FEEDS PANITIA REVEAL.pdf · a006-10.webp",
+        "kind": "image"
+      },
+      {
+        "src": "/assets/a006-11.webp",
+        "alt": "CAMPUS EXPO — FEEDS PANITIA REVEAL — CAMPUS EXPO - FEEDS PANITIA REVEAL.pdf · a006-11.webp",
+        "kind": "image"
+      },
+      {
+        "src": "/assets/a006-12.webp",
+        "alt": "CAMPUS EXPO — FEEDS PANITIA REVEAL — CAMPUS EXPO - FEEDS PANITIA REVEAL.pdf · a006-12.webp",
+        "kind": "image"
+      },
+      {
+        "src": "/assets/a006-13.webp",
+        "alt": "CAMPUS EXPO — FEEDS PANITIA REVEAL — CAMPUS EXPO - FEEDS PANITIA REVEAL.pdf · a006-13.webp",
+        "kind": "image"
+      },
+      {
+        "src": "/assets/a006-14.webp",
+        "alt": "CAMPUS EXPO — FEEDS PANITIA REVEAL — CAMPUS EXPO - FEEDS PANITIA REVEAL.pdf · a006-14.webp",
+        "kind": "image"
+      },
+      {
+        "src": "/assets/a006-15.webp",
+        "alt": "CAMPUS EXPO — FEEDS PANITIA REVEAL — CAMPUS EXPO - FEEDS PANITIA REVEAL.pdf · a006-15.webp",
+        "kind": "image"
+      },
+      {
+        "src": "/assets/a006-16.webp",
+        "alt": "CAMPUS EXPO — FEEDS PANITIA REVEAL — CAMPUS EXPO - FEEDS PANITIA REVEAL.pdf · a006-16.webp",
+        "kind": "image"
+      },
+      {
+        "src": "/assets/a006-17.webp",
+        "alt": "CAMPUS EXPO — FEEDS PANITIA REVEAL — CAMPUS EXPO - FEEDS PANITIA REVEAL.pdf · a006-17.webp",
+        "kind": "image"
+      },
+      {
+        "src": "/assets/a006-18.webp",
+        "alt": "CAMPUS EXPO — FEEDS PANITIA REVEAL — CAMPUS EXPO - FEEDS PANITIA REVEAL.pdf · a006-18.webp",
+        "kind": "image"
+      },
+      {
+        "src": "/assets/a006-19.webp",
+        "alt": "CAMPUS EXPO — FEEDS PANITIA REVEAL — CAMPUS EXPO - FEEDS PANITIA REVEAL.pdf · a006-19.webp",
+        "kind": "image"
+      },
+      {
+        "src": "/assets/a006-20.webp",
+        "alt": "CAMPUS EXPO — FEEDS PANITIA REVEAL — CAMPUS EXPO - FEEDS PANITIA REVEAL.pdf · a006-20.webp",
+        "kind": "image"
+      },
+      {
+        "src": "/assets/a006-21.webp",
+        "alt": "CAMPUS EXPO — FEEDS PANITIA REVEAL — CAMPUS EXPO - FEEDS PANITIA REVEAL.pdf · a006-21.webp",
+        "kind": "image"
+      },
+      {
+        "src": "/assets/a006-22.webp",
+        "alt": "CAMPUS EXPO — FEEDS PANITIA REVEAL — CAMPUS EXPO - FEEDS PANITIA REVEAL.pdf · a006-22.webp",
+        "kind": "image"
+      },
+      {
+        "src": "/assets/a006-23.webp",
+        "alt": "CAMPUS EXPO — FEEDS PANITIA REVEAL — CAMPUS EXPO - FEEDS PANITIA REVEAL.pdf · a006-23.webp",
+        "kind": "image"
+      },
+      {
+        "src": "/assets/a006-24.webp",
+        "alt": "CAMPUS EXPO — FEEDS PANITIA REVEAL — CAMPUS EXPO - FEEDS PANITIA REVEAL.pdf · a006-24.webp",
+        "kind": "image"
+      },
+      {
+        "src": "/assets/a006-25.webp",
+        "alt": "CAMPUS EXPO — FEEDS PANITIA REVEAL — CAMPUS EXPO - FEEDS PANITIA REVEAL.pdf · a006-25.webp",
+        "kind": "image"
+      },
+      {
+        "src": "/assets/a006-26.webp",
+        "alt": "CAMPUS EXPO — FEEDS PANITIA REVEAL — CAMPUS EXPO - FEEDS PANITIA REVEAL.pdf · a006-26.webp",
+        "kind": "image"
+      },
+      {
+        "src": "/assets/a006-27.webp",
+        "alt": "CAMPUS EXPO — FEEDS PANITIA REVEAL — CAMPUS EXPO - FEEDS PANITIA REVEAL.pdf · a006-27.webp",
+        "kind": "image"
+      }
+    ],
+    "featured": false,
+    "published": true,
+    "order": 7
+  },
+  {
+    "id": "a007",
+    "title": "CAMPUS EXPO — Feeds Recap",
+    "slug": "campus-expo-feeds-recap",
+    "category": "Social Media Design",
+    "source": "Organization",
+    "organization": "Campus Expo SMAN 3 Blitar",
+    "media": [
+      {
+        "src": "/assets/a007-1.webp",
+        "alt": "CAMPUS EXPO — Feeds Recap — CAMPUS EXPO - Feeds Recap.pdf · a007-1.webp",
+        "kind": "image"
+      },
+      {
+        "src": "/assets/a007-2.webp",
+        "alt": "CAMPUS EXPO — Feeds Recap — CAMPUS EXPO - Feeds Recap.pdf · a007-2.webp",
+        "kind": "image"
+      },
+      {
+        "src": "/assets/a007-3.webp",
+        "alt": "CAMPUS EXPO — Feeds Recap — CAMPUS EXPO - Feeds Recap.pdf · a007-3.webp",
+        "kind": "image"
+      }
+    ],
+    "featured": false,
+    "published": true,
+    "order": 8
+  },
+  {
+    "id": "a008",
+    "title": "CAMPUS EXPO — FEEDS SUSUNAN PANITIA SMAGACAMP 2026",
+    "slug": "campus-expo-feeds-susunan-panitia-smagacamp-2026",
+    "category": "Social Media Design",
+    "source": "Organization",
+    "organization": "Campus Expo SMAN 3 Blitar",
+    "media": [
+      {
+        "src": "/assets/a008.webp",
+        "alt": "CAMPUS EXPO — FEEDS SUSUNAN PANITIA SMAGACAMP 2026 — cover feeds panit.png",
+        "kind": "image"
+      }
+    ],
+    "featured": false,
+    "published": true,
+    "order": 9,
+    "year": "2026"
+  },
+  {
+    "id": "a009",
+    "title": "CAMPUS EXPO — Twibbon",
+    "slug": "campus-expo-twibbon",
+    "category": "Event Visual Design",
+    "source": "Organization",
+    "organization": "Campus Expo SMAN 3 Blitar",
+    "media": [
+      {
+        "src": "/assets/a009.webp",
+        "alt": "CAMPUS EXPO — Twibbon — CAMPUS EXPO - Twibbon.png",
+        "kind": "image"
+      }
+    ],
+    "featured": false,
+    "published": true,
+    "order": 10
+  },
+  {
+    "id": "a011",
+    "title": "HIMO — FEEDS RECAP HIMO CLEAN UP DAY 2024",
+    "slug": "himo-feeds-recap-himo-clean-up-day-2024",
+    "category": "Social Media Design",
+    "source": "Organization",
+    "organization": "HIMO SMA Blitar Raya",
+    "media": [
+      {
+        "src": "/assets/a011.webp",
+        "alt": "HIMO — FEEDS RECAP HIMO CLEAN UP DAY 2024 — Feed CUD.png",
+        "kind": "image"
+      }
+    ],
+    "featured": false,
+    "published": true,
+    "order": 11,
+    "year": "2024"
+  },
+  {
+    "id": "a012",
+    "title": "HIMO — ID CARD PENGURUS HIMO SMA BLITAR RAYA (2)",
+    "slug": "himo-id-card-pengurus-himo-sma-blitar-raya-2",
+    "category": "Event Visual Design",
+    "source": "Organization",
+    "organization": "HIMO SMA Blitar Raya",
+    "media": [
+      {
+        "src": "/assets/a012.webp",
+        "alt": "HIMO — ID CARD PENGURUS HIMO SMA BLITAR RAYA (2) — ID CARD HIMO.png",
+        "kind": "image"
+      }
+    ],
+    "featured": false,
+    "published": true,
+    "order": 12
+  },
+  {
+    "id": "a013",
+    "title": "HIMO — ID CARD PENGURUS HIMO SMA BLITAR RAYA",
+    "slug": "himo-id-card-pengurus-himo-sma-blitar-raya",
+    "category": "Event Visual Design",
+    "source": "Organization",
+    "organization": "HIMO SMA Blitar Raya",
+    "media": [
+      {
+        "src": "/assets/a013.webp",
+        "alt": "HIMO — ID CARD PENGURUS HIMO SMA BLITAR RAYA — ID CARD HIMO.png",
+        "kind": "image"
+      }
+    ],
+    "featured": false,
+    "published": true,
+    "order": 13
+  },
+  {
+    "id": "a014",
+    "title": "HIMO — ID CARD REORGANISASI HIMO 2025",
+    "slug": "himo-id-card-reorganisasi-himo-2025",
+    "category": "Event Visual Design",
+    "source": "Organization",
+    "organization": "HIMO SMA Blitar Raya",
+    "media": [
+      {
+        "src": "/assets/a014.webp",
+        "alt": "HIMO — ID CARD REORGANISASI HIMO 2025 — ID CARD PESERTA HIMO.png",
+        "kind": "image"
+      }
+    ],
+    "featured": false,
+    "published": true,
+    "order": 14,
+    "year": "2025"
+  },
+  {
+    "id": "a015",
+    "title": "HIMO — MERCH REORGANISASI HIMO BLITAR RAYA 2025",
+    "slug": "himo-merch-reorganisasi-himo-blitar-raya-2025",
+    "category": "Event Visual Design",
+    "source": "Organization",
+    "organization": "HIMO SMA Blitar Raya",
+    "media": [
+      {
+        "src": "/assets/a015.webp",
+        "alt": "HIMO — MERCH REORGANISASI HIMO BLITAR RAYA 2025 — Merch Kaos HIMO.png",
+        "kind": "image"
+      },
+      {
+        "src": "/assets/a016.webp",
+        "alt": "HIMO — MERCH REORGANISASI HIMO BLITAR RAYA 2025 — Merch TOTEBAG HIMO.png",
+        "kind": "image"
+      }
+    ],
+    "featured": false,
+    "published": true,
+    "order": 15,
+    "year": "2025"
+  },
+  {
+    "id": "a017",
+    "title": "HIMO — PAMFLET REORGANISASI HIMO SMAN 3 BLITAR",
+    "slug": "himo-pamflet-reorganisasi-himo-sman-3-blitar",
+    "category": "Poster & Banner",
+    "source": "Organization",
+    "organization": "HIMO SMA Blitar Raya",
+    "media": [
+      {
+        "src": "/assets/a017.webp",
+        "alt": "HIMO — PAMFLET REORGANISASI HIMO SMAN 3 BLITAR — FLYER.png",
+        "kind": "image"
+      },
+      {
+        "src": "/assets/a018.webp",
+        "alt": "HIMO — PAMFLET REORGANISASI HIMO SMAN 3 BLITAR — Pamflet Coming Soon HIMO 2025.png",
+        "kind": "image"
+      },
+      {
+        "src": "/assets/a019-1.webp",
+        "alt": "HIMO — PAMFLET REORGANISASI HIMO SMAN 3 BLITAR — Announcement.pdf · a019-1.webp",
+        "kind": "image"
+      },
+      {
+        "src": "/assets/a019-2.webp",
+        "alt": "HIMO — PAMFLET REORGANISASI HIMO SMAN 3 BLITAR — Announcement.pdf · a019-2.webp",
+        "kind": "image"
+      },
+      {
+        "src": "/assets/a019-3.webp",
+        "alt": "HIMO — PAMFLET REORGANISASI HIMO SMAN 3 BLITAR — Announcement.pdf · a019-3.webp",
+        "kind": "image"
+      },
+      {
+        "src": "/assets/a019-4.webp",
+        "alt": "HIMO — PAMFLET REORGANISASI HIMO SMAN 3 BLITAR — Announcement.pdf · a019-4.webp",
+        "kind": "image"
+      },
+      {
+        "src": "/assets/a020-1.webp",
+        "alt": "HIMO — PAMFLET REORGANISASI HIMO SMAN 3 BLITAR — POSTER H-, DAY.pdf · a020-1.webp",
+        "kind": "image"
+      },
+      {
+        "src": "/assets/a020-2.webp",
+        "alt": "HIMO — PAMFLET REORGANISASI HIMO SMAN 3 BLITAR — POSTER H-, DAY.pdf · a020-2.webp",
+        "kind": "image"
+      },
+      {
+        "src": "/assets/a020-3.webp",
+        "alt": "HIMO — PAMFLET REORGANISASI HIMO SMAN 3 BLITAR — POSTER H-, DAY.pdf · a020-3.webp",
+        "kind": "image"
+      },
+      {
+        "src": "/assets/a020-4.webp",
+        "alt": "HIMO — PAMFLET REORGANISASI HIMO SMAN 3 BLITAR — POSTER H-, DAY.pdf · a020-4.webp",
+        "kind": "image"
+      }
+    ],
+    "featured": false,
+    "published": true,
+    "order": 16,
+    "year": "2025"
+  },
+  {
+    "id": "a021",
+    "title": "Independent Design — Felisha",
+    "slug": "independent-design-felisha",
+    "category": "Independent Design Projects",
+    "source": "Personal Commission",
+    "organization": "",
+    "media": [
+      {
+        "src": "/assets/a021.webp",
+        "alt": "Independent Design — Felisha — Orderan - Felisha.png",
+        "kind": "image"
+      }
+    ],
+    "featured": true,
+    "published": true,
+    "order": 17
+  },
+  {
+    "id": "a022",
+    "title": "Independent Design — Nabila",
+    "slug": "independent-design-nabila",
+    "category": "Independent Design Projects",
+    "source": "Personal Commission",
+    "organization": "",
+    "media": [
+      {
+        "src": "/assets/a022.webp",
+        "alt": "Independent Design — Nabila — Orderan - Nabila.png",
+        "kind": "image"
+      }
+    ],
+    "featured": false,
+    "published": true,
+    "order": 18
+  },
+  {
+    "id": "a023",
+    "title": "Independent Design — Savira",
+    "slug": "independent-design-savira",
+    "category": "Independent Design Projects",
+    "source": "Personal Commission",
+    "organization": "",
+    "media": [
+      {
+        "src": "/assets/a023-1.webp",
+        "alt": "Independent Design — Savira — Orderan - Savira.pdf · a023-1.webp",
+        "kind": "image"
+      },
+      {
+        "src": "/assets/a023-2.webp",
+        "alt": "Independent Design — Savira — Orderan - Savira.pdf · a023-2.webp",
+        "kind": "image"
+      },
+      {
+        "src": "/assets/a023-3.webp",
+        "alt": "Independent Design — Savira — Orderan - Savira.pdf · a023-3.webp",
+        "kind": "image"
+      },
+      {
+        "src": "/assets/a023-4.webp",
+        "alt": "Independent Design — Savira — Orderan - Savira.pdf · a023-4.webp",
+        "kind": "image"
+      },
+      {
+        "src": "/assets/a023-5.webp",
+        "alt": "Independent Design — Savira — Orderan - Savira.pdf · a023-5.webp",
+        "kind": "image"
+      }
+    ],
+    "featured": false,
+    "published": true,
+    "order": 19
+  },
+  {
+    "id": "a025",
+    "title": "OSSAGA — BORDER IGS REORGANISASI OSIS SMAN 3 BLITAR",
+    "slug": "ossaga-border-igs-reorganisasi-osis-sman-3-blitar",
+    "category": "Event Visual Design",
+    "source": "Organization",
+    "organization": "OSIS SMAN 3 Blitar",
+    "media": [
+      {
+        "src": "/assets/a025.webp",
+        "alt": "OSSAGA — BORDER IGS REORGANISASI OSIS SMAN 3 BLITAR — Border LDKS OE.png",
+        "kind": "image"
+      },
+      {
+        "src": "/assets/a026.webp",
+        "alt": "OSSAGA — BORDER IGS REORGANISASI OSIS SMAN 3 BLITAR — Border OPREC OE.png",
+        "kind": "image"
+      }
+    ],
+    "featured": false,
+    "published": true,
+    "order": 20
+  },
+  {
+    "id": "a027",
+    "title": "OSSAGA — FEEDS RECAP EVENT AGUSTUSAN SMAN 3 BLITAR 2023",
+    "slug": "ossaga-feeds-recap-event-agustusan-sman-3-blitar-2023",
+    "category": "Social Media Design",
+    "source": "Organization",
+    "organization": "OSIS SMAN 3 Blitar",
+    "media": [
+      {
+        "src": "/assets/a027.webp",
+        "alt": "OSSAGA — FEEDS RECAP EVENT AGUSTUSAN SMAN 3 BLITAR 2023 — Feeds Recap SB.png",
+        "kind": "image"
+      }
+    ],
+    "featured": false,
+    "published": true,
+    "order": 21,
+    "year": "2023"
+  },
+  {
+    "id": "a028",
+    "title": "OSSAGA — FEEDS Susunan Organisasi OSSAGA 23-24",
+    "slug": "ossaga-feeds-susunan-organisasi-ossaga-23-24",
+    "category": "Social Media Design",
+    "source": "Organization",
+    "organization": "OSIS SMAN 3 Blitar",
+    "media": [
+      {
+        "src": "/assets/a028.webp",
+        "alt": "OSSAGA — FEEDS Susunan Organisasi OSSAGA 23-24 — 5.png",
+        "kind": "image"
+      },
+      {
+        "src": "/assets/a029.webp",
+        "alt": "OSSAGA — FEEDS Susunan Organisasi OSSAGA 23-24 — 4.png",
+        "kind": "image"
+      },
+      {
+        "src": "/assets/a030.webp",
+        "alt": "OSSAGA — FEEDS Susunan Organisasi OSSAGA 23-24 — 3.png",
+        "kind": "image"
+      },
+      {
+        "src": "/assets/a031.webp",
+        "alt": "OSSAGA — FEEDS Susunan Organisasi OSSAGA 23-24 — 6.png",
+        "kind": "image"
+      },
+      {
+        "src": "/assets/a032.webp",
+        "alt": "OSSAGA — FEEDS Susunan Organisasi OSSAGA 23-24 — 2.png",
+        "kind": "image"
+      },
+      {
+        "src": "/assets/a033.webp",
+        "alt": "OSSAGA — FEEDS Susunan Organisasi OSSAGA 23-24 — 1.png",
+        "kind": "image"
+      }
+    ],
+    "featured": false,
+    "published": true,
+    "order": 22
+  },
+  {
+    "id": "a034",
+    "title": "OSSAGA — ID CARD DIESNATALIS SMAN 3 BLITAR KE-27 2023",
+    "slug": "ossaga-id-card-diesnatalis-sman-3-blitar-ke-27-2023",
+    "category": "Event Visual Design",
+    "source": "Organization",
+    "organization": "OSIS SMAN 3 Blitar",
+    "media": [
+      {
+        "src": "/assets/a034.webp",
+        "alt": "OSSAGA — ID CARD DIESNATALIS SMAN 3 BLITAR KE-27 2023 — ID CARD DN 27.png",
+        "kind": "image"
+      }
+    ],
+    "featured": false,
+    "published": true,
+    "order": 23,
+    "year": "2023"
+  },
+  {
+    "id": "a035",
+    "title": "OSSAGA — ID CARD EVENT AGUSTUSAN SMAN 3 BLITAR 2024",
+    "slug": "ossaga-id-card-event-agustusan-sman-3-blitar-2024",
+    "category": "Event Visual Design",
+    "source": "Organization",
+    "organization": "OSIS SMAN 3 Blitar",
+    "media": [
+      {
+        "src": "/assets/a035.webp",
+        "alt": "OSSAGA — ID CARD EVENT AGUSTUSAN SMAN 3 BLITAR 2024 — ID CARD SB.png",
+        "kind": "image"
+      }
+    ],
+    "featured": false,
+    "published": true,
+    "order": 24,
+    "year": "2024"
+  },
+  {
+    "id": "a036",
+    "title": "OSSAGA — PAMFLET EVENT AGUSTUSAN SMAN 3 BLITAR 2024",
+    "slug": "ossaga-pamflet-event-agustusan-sman-3-blitar-2024",
+    "category": "Poster & Banner",
+    "source": "Organization",
+    "organization": "OSIS SMAN 3 Blitar",
+    "media": [
+      {
+        "src": "/assets/a036.webp",
+        "alt": "OSSAGA — PAMFLET EVENT AGUSTUSAN SMAN 3 BLITAR 2024 — Pamflet Day SMAGA BERBHINNEKA.png",
+        "kind": "image"
+      },
+      {
+        "src": "/assets/a037.webp",
+        "alt": "OSSAGA — PAMFLET EVENT AGUSTUSAN SMAN 3 BLITAR 2024 — Coming Soon SMAGA BERBHINNEKA.png",
+        "kind": "image"
+      }
+    ],
+    "featured": false,
+    "published": true,
+    "order": 25,
+    "year": "2024"
+  },
+  {
+    "id": "a038",
+    "title": "OSSAGA — PAMFLET REORGANISASI OSIS SMAN 3 BLITAR 2024",
+    "slug": "ossaga-pamflet-reorganisasi-osis-sman-3-blitar-2024",
+    "category": "Poster & Banner",
+    "source": "Organization",
+    "organization": "OSIS SMAN 3 Blitar",
+    "media": [
+      {
+        "src": "/assets/a038.webp",
+        "alt": "OSSAGA — PAMFLET REORGANISASI OSIS SMAN 3 BLITAR 2024 — Kriteria OPREC OE.png",
+        "kind": "image"
+      },
+      {
+        "src": "/assets/a039.webp",
+        "alt": "OSSAGA — PAMFLET REORGANISASI OSIS SMAN 3 BLITAR 2024 — Timeline OE.png",
+        "kind": "image"
+      },
+      {
+        "src": "/assets/a040.webp",
+        "alt": "OSSAGA — PAMFLET REORGANISASI OSIS SMAN 3 BLITAR 2024 — Pamflet PEMILOS OE.png",
+        "kind": "image"
+      }
+    ],
+    "featured": false,
+    "published": true,
+    "order": 26,
+    "year": "2024"
+  },
+  {
+    "id": "a041",
+    "title": "OSSAGA — SLIDE FEEDS PASLON KETOS WAKETOS OSIS SMAN 3 BLITAR 2024",
+    "slug": "ossaga-slide-feeds-paslon-ketos-waketos-osis-sman-3-blitar-2024",
+    "category": "Presentation Design",
+    "source": "Organization",
+    "organization": "OSIS SMAN 3 Blitar",
+    "media": [
+      {
+        "src": "/assets/a041.webp",
+        "alt": "OSSAGA — SLIDE FEEDS PASLON KETOS WAKETOS OSIS SMAN 3 BLITAR 2024 — 6.png",
+        "kind": "image"
+      },
+      {
+        "src": "/assets/a042.webp",
+        "alt": "OSSAGA — SLIDE FEEDS PASLON KETOS WAKETOS OSIS SMAN 3 BLITAR 2024 — 5.png",
+        "kind": "image"
+      },
+      {
+        "src": "/assets/a043.webp",
+        "alt": "OSSAGA — SLIDE FEEDS PASLON KETOS WAKETOS OSIS SMAN 3 BLITAR 2024 — 4.png",
+        "kind": "image"
+      }
+    ],
+    "featured": false,
+    "published": true,
+    "order": 27,
+    "year": "2024"
+  },
+  {
+    "id": "a045",
+    "title": "PL FM — LIVE REPORT AN OA",
+    "slug": "pl-fm-live-report-an-oa",
+    "category": "Social Media Design",
+    "source": "Organization",
+    "organization": "UKM Radio PL FM Politeknik Negeri Malang",
+    "media": [
+      {
+        "src": "/assets/a045.webp",
+        "alt": "PL FM — LIVE REPORT AN OA — PL FM - LIVE REPORT AN OA.png",
+        "kind": "image"
+      }
+    ],
+    "featured": false,
+    "published": true,
+    "order": 28
+  },
+  {
+    "id": "a046",
+    "title": "PL FM — PAMFLET VOC OA",
+    "slug": "pl-fm-pamflet-voc-oa",
+    "category": "Poster & Banner",
+    "source": "Organization",
+    "organization": "UKM Radio PL FM Politeknik Negeri Malang",
+    "media": [
+      {
+        "src": "/assets/a046.webp",
+        "alt": "PL FM — PAMFLET VOC OA — PL FM - PAMFLET VOC OA.png",
+        "kind": "image"
+      }
+    ],
+    "featured": false,
+    "published": true,
+    "order": 29
+  },
+  {
+    "id": "a047",
+    "title": "PL FM — Photobooth OA",
+    "slug": "pl-fm-photobooth-oa",
+    "category": "Event Visual Design",
+    "source": "Organization",
+    "organization": "UKM Radio PL FM Politeknik Negeri Malang",
+    "media": [
+      {
+        "src": "/assets/a047.webp",
+        "alt": "PL FM — Photobooth OA — PL FM - Photobooth OA.png",
+        "kind": "image"
+      }
+    ],
+    "featured": false,
+    "published": true,
+    "order": 30
+  },
+  {
+    "id": "a048",
+    "title": "PL FM — PL FM Trails",
+    "slug": "pl-fm-pl-fm-trails",
+    "category": "Video Editing",
+    "source": "Organization",
+    "organization": "UKM Radio PL FM Politeknik Negeri Malang",
+    "media": [
+      {
+        "src": "/assets/a048.mp4",
+        "alt": "PL FM — PL FM Trails — PL FM - PL FM Trails.mp4",
+        "kind": "video",
+        "poster": "/assets/a048-poster.webp"
+      }
+    ],
+    "featured": false,
+    "published": true,
+    "order": 31
+  },
+  {
+    "id": "a049",
+    "title": "PL FM — SERTIFIKAT SEMKOM",
+    "slug": "pl-fm-sertifikat-semkom",
+    "category": "Event Visual Design",
+    "source": "Organization",
+    "organization": "UKM Radio PL FM Politeknik Negeri Malang",
+    "media": [
+      {
+        "src": "/assets/a049.webp",
+        "alt": "PL FM — SERTIFIKAT SEMKOM — PL FM - SERTIFIKAT SEMKOM.png",
+        "kind": "image"
+      }
+    ],
+    "featured": false,
+    "published": true,
+    "order": 32
+  },
+  {
+    "id": "a050",
+    "title": "PL FM — Twibbon DOR",
+    "slug": "pl-fm-twibbon-dor",
+    "category": "Video Editing",
+    "source": "Organization",
+    "organization": "UKM Radio PL FM Politeknik Negeri Malang",
+    "media": [
+      {
+        "src": "/assets/a050.mp4",
+        "alt": "PL FM — Twibbon DOR — PL FM - Twibbon DOR.mp4",
+        "kind": "video",
+        "poster": "/assets/a050-poster.webp"
+      }
+    ],
+    "featured": false,
+    "published": true,
+    "order": 33
+  }
+]

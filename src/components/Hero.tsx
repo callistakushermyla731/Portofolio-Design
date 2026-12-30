@@ -25,7 +25,7 @@ export function Hero({profile}:{profile:Profile}){
   {!reduce&&<motion.div className="cursor-sparkle" style={{x:cursorX,y:cursorY,opacity:cursorOpacity}}><Sparkle/></motion.div>}
   <div className="hero-inner">
    <motion.div className="hero-copy" initial={reduce?false:{opacity:0,y:18}} animate={{opacity:1,y:0}} transition={{duration:.55}}>
-    <div className="hero-kicker"><span className="kicker-dot"/> CREATIVE PORTFOLIO</div>
+    <div className="hero-kicker"><span className="kicker-dot"/> CREATIVE PORTOFOLIO</div>
     <p className="greeting">HEY THERE! WELCOME TO MY CREATIVE WORLD!</p>
     <h1>Hi, I’m <span>{profile.name.split(" ")[0]}!</span></h1>
     <p className="hero-profession">{profile.profession}</p>

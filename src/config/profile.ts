@@ -10,7 +10,7 @@ export const defaultProfile: Profile = {
   tools: ["Canva", "CapCut"],
   photo: "/assets/a001.webp",
   socials: {
-    instagram: "https://www.instagram.com/kushermylaa?hvrq=eGg1aTJzN3RjMjBz",
+    instagram: "https://www.instagram.com/kushermyla",
     linkedin: "https://www.linkedin.com/in/callista-dinar-kushermyla-a03513381?utm_source=share_via&utm_content=profile&utm_medium=member_android",
     tiktok: "https://www.tiktok.com/@kushermyla?_r=1&_t=ZS-9CeXWSz0RS3",
     whatsapp: "https://wa.me/6281357581800",
@@ -19,7 +19,7 @@ export const defaultProfile: Profile = {
   experiences: [
     { name: "UKM Radio PL FM Politeknik Negeri Malang", year: "2025", role: "Sie Publikasi, Dekorasi, dan Dokumentasi (PDD)", description: "Terlibat dalam kebutuhan publikasi, desain visual, dokumentasi, dan kebutuhan media untuk beberapa program kerja organisasi.", projectSlugs: ["pl-fm"] },
     { name: "Campus Expo SMAN 3 Blitar", year: "2025", role: "Koordinator Biro Design Visual", description: "Bertanggung jawab dalam koordinasi kebutuhan desain visual dan materi publikasi kegiatan Campus Expo.", projectSlugs: ["campus-expo"] },
-    { name: "HIMO SMA Blitar Raya", year: "2024", role: "Koordinator Sie Publikasi, Dekorasi, dan Dokumentasi", description: "Terlibat dalam koordinasi kebutuhan publikasi, dekorasi, dokumentasi, dan visual kegiatan organisasi.", projectSlugs: ["himo"] },
-    { name: "OSIS SMAN 3 Blitar (OSSAGA)", year: "2023/2024", role: "Anggota Sie Publikasi, Dekorasi, dan Dokumentasi", description: "Terlibat dalam kebutuhan publikasi visual, dekorasi, dan dokumentasi kegiatan sekolah.", projectSlugs: ["ossaga"] },
+    { name: "HIMO SMA Blitar Raya", year: "2024", role: "Koordinator Departemen Teknologi, Informasi, dan Komunikasi", description: "Terlibat dalam koordinasi kebutuhan publikasi, dekorasi, dokumentasi, dan visual kegiatan organisasi.", projectSlugs: ["himo"] },
+    { name: "OSIS SMAN 3 Blitar (OSSAGA)", year: "2023/2024", role: "Anggota Sie Teknologi, Informasi, dan Desain Grafis", description: "Terlibat dalam kebutuhan publikasi visual, dekorasi, dan dokumentasi kegiatan sekolah.", projectSlugs: ["ossaga"] },
   ],
 };

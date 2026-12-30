@@ -54,5 +54,13 @@ export async function getProfile(): Promise<Profile> {
       socials[key] = defaultProfile.socials[key];
     }
   }
-  return {...profile, socials};
+  const experiences = profile.experiences.map(e => {
+    const name = e.name.toLowerCase();
+    if (name.includes("himo") && e.role === "Koordinator Sie Publikasi, Dekorasi, dan Dokumentasi")
+      return {...e, role:"Koordinator Departemen Teknologi, Informasi, dan Komunikasi"};
+    if ((name.includes("ossaga") || name.includes("osis sman 3 blitar")) && e.role === "Anggota Sie Publikasi, Dekorasi, dan Dokumentasi")
+      return {...e, role:"Anggota Sie Teknologi, Informasi, dan Desain Grafis"};
+    return e;
+  });
+  return {...profile, socials, experiences};
 }

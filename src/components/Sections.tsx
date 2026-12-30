@@ -44,7 +44,7 @@ function safeUrl(url:string){return /^https:\/\//i.test(url)?url:"#contact"}
 function contactLabel(key:string,value:string){
  if(key==="email")return value;
  if(key==="whatsapp" && value==="https://wa.me/6281357581800")return "081357581800";
- if(key==="instagram" && value.includes("kushermylaa"))return "@kushermylaa";
+ if(key==="instagram" && value.toLowerCase().includes("kushermyla"))return "@kushermyla";
  if(key==="tiktok" && value.includes("kushermyla"))return "kushermyla";
  try{const u=new URL(value);return key==="whatsapp"?u.pathname.slice(1):u.pathname.replace(/^\//,"").replace(/\/$/,"")}catch{return key}
 }

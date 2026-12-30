@@ -16,6 +16,7 @@ export function About({profile}:{profile:Profile}){
   <div><p className="section-tag">✦ PERSONAL SCRAPBOOK</p><h2>About Me<span className="heading-dot">.</span></h2><p className="section-copy">{profile.about}</p>
    <div className="sticky-note"><span>✎ A little about me</span><strong>{profile.name}</strong><p>{profile.education}</p></div>
    <div className="interest-tags">{profile.interests.map(s=><span key={s}>{s}</span>)}</div>
+   <Link className="button secondary certificates-link" href="/certificates">View Certificates <ArrowUpRight size={17}/></Link>
   </div>
  </div></Reveal></section>
 }

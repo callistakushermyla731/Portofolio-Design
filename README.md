@@ -48,4 +48,8 @@ Import this directory as a Next.js project. Set `NEXT_PUBLIC_SANITY_PROJECT_ID`,
 - `ASSET_INVENTORY.md` maps supplied files to projects.
 - `ASSET_GUIDE.md` explains adding artwork.
 
-Project descriptions and process fields are intentionally left blank when the brief supplied no verified details. The detail page displays an editable placeholder. Review inferred categories and dates in Studio. No external deployment or Sanity connection is assumed.
+Design descriptions in `src/data/projects.json` can be edited alongside project content. Review inferred descriptions and dates in Studio when using a connected content source.
+
+## Certificates
+
+Add genuine certificate images to `public/certificates/`, then add entries to `src/data/certificates.json`. Each entry needs a unique `id`, a `title` and an `image` path starting with `/certificates/`. Optional fields are `issuer` and `date`. The gallery stays empty until entries are added. Select a preview to open the full image.

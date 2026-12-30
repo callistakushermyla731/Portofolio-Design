@@ -7,6 +7,6 @@ import { getProfile, getProjects } from "@/lib/content";
 export const dynamic = "force-dynamic";
 export default async function Home(){
  const [profile,projects]=await Promise.all([getProfile(),getProjects()]);
- return <><Navigation/><main><Hero profile={profile}/><Marquee/><Gallery projects={projects}/><About profile={profile}/><Journey profile={profile} projects={projects}/><Toolkit profile={profile}/><Contact profile={profile}/></main>
+ return <><Navigation/><main><Hero profile={profile}/><Marquee/><About profile={profile}/><Journey profile={profile} projects={projects}/><Gallery projects={projects}/><Toolkit profile={profile}/><Contact profile={profile}/></main>
   <Footer profile={profile}/><Welcome/></>
 }

@@ -10,7 +10,7 @@ export const defaultProfile: Profile = {
   tools: ["Canva", "CapCut"],
   photo: "/assets/a001.webp",
   socials: {
-    instagram: "https://www.instagram.com/kushermyla",
+    instagram: "https://www.instagram.com/kushermylaa",
     linkedin: "https://www.linkedin.com/in/callista-dinar-kushermyla-a03513381?utm_source=share_via&utm_content=profile&utm_medium=member_android",
     tiktok: "https://www.tiktok.com/@kushermyla?_r=1&_t=ZS-9CeXWSz0RS3",
     whatsapp: "https://wa.me/6281357581800",

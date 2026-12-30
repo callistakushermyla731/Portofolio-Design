@@ -22,8 +22,9 @@ export function About({profile}:{profile:Profile}){
 export function Journey({profile,projects}:{profile:Profile;projects:Project[]}){
  return <section id="journey" className="journey section-pad"><Reveal><p className="section-tag">✦ ORGANIZATIONS & EVENTS</p><h2>My Creative Journey<span className="heading-dot">.</span></h2>
   <div className="timeline">{profile.experiences.map((e,i)=>{
-   const related=projects.find(p=>e.projectSlugs?.includes(p.slug));
-   const collection=collections.find(c=>c.id!=="other" && c.match(related || {organization:e.name,source:"",category:"Other Creative Works"} as Project));
+   const collection=collections.find(c=>["ossaga","himo","campus-expo","pl-fm"].includes(c.id) &&
+     c.match({organization:e.name,source:"",category:"Other Creative Works"} as Project) &&
+     projects.some(p=>p.published&&c.match(p)));
    return <article className="journey-card" key={e.name+"-"+i}><span className="year-tag">{e.year}</span><h3>{e.name}</h3><strong>{e.role}</strong><p>{e.description}</p>
     {e.documentation?.length? <div className="journey-images">{e.documentation.map((src,j)=><img key={src} src={src} alt={e.name+" documentation "+(j+1)} loading="lazy"/>)}</div>:null}
     {collection&&<Link href={"/?collection="+collection.id+"#works"}>View related work <ArrowUpRight size={16}/></Link>}</article>
@@ -44,7 +45,7 @@ function safeUrl(url:string){return /^https:\/\//i.test(url)?url:"#contact"}
 function contactLabel(key:string,value:string){
  if(key==="email")return value;
  if(key==="whatsapp" && value==="https://wa.me/6281357581800")return "081357581800";
- if(key==="instagram" && value.toLowerCase().includes("kushermyla"))return "@kushermyla";
+ if(key==="instagram" && value.toLowerCase().includes("kushermyla"))return "@kushermylaa";
  if(key==="tiktok" && value.includes("kushermyla"))return "kushermyla";
  try{const u=new URL(value);return key==="whatsapp"?u.pathname.slice(1):u.pathname.replace(/^\//,"").replace(/\/$/,"")}catch{return key}
 }

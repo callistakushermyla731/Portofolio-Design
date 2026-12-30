@@ -15,7 +15,8 @@
     ],
     "featured": true,
     "published": true,
-    "order": 0
+    "order": 0,
+    "description": "A digital banner for BEN Carnival at SMAN 3 Blitar, designed to present the event identity in a format suited to online promotion."
   },
   {
     "id": "a003",
@@ -34,7 +35,8 @@
     "featured": true,
     "published": true,
     "order": 1,
-    "year": "2026"
+    "year": "2026",
+    "description": "The main Campus Expo banner introduces the event and brings its visual identity together for prominent promotional use."
   },
   {
     "id": "a044",
@@ -52,7 +54,8 @@
     ],
     "featured": true,
     "published": true,
-    "order": 2
+    "order": 2,
+    "description": "A visual background for the PL FM seminar, created to frame the event title and support the seminar atmosphere."
   },
   {
     "id": "a024",
@@ -70,7 +73,8 @@
     ],
     "featured": false,
     "published": true,
-    "order": 3
+    "order": 3,
+    "description": "A main banner for the school anniversary, presenting the Dies Natalis identity in a large-format event visual."
   },
   {
     "id": "a010",
@@ -89,7 +93,8 @@
     "featured": false,
     "published": true,
     "order": 4,
-    "year": "2025"
+    "year": "2025",
+    "description": "Instagram borders for HIMO provide a consistent frame for stories and recruitment-related content."
   },
   {
     "id": "a004",
@@ -183,7 +188,8 @@
     "featured": false,
     "published": true,
     "order": 5,
-    "year": "2026"
+    "year": "2026",
+    "description": "A booklet for SMAGACAMP 2026 that organizes event information across a multi-page layout."
   },
   {
     "id": "a005",
@@ -201,7 +207,8 @@
     ],
     "featured": false,
     "published": true,
-    "order": 6
+    "order": 6,
+    "description": "An announcement feed design introducing SMAGACAMP 2026 to the Campus Expo audience."
   },
   {
     "id": "a006",
@@ -349,7 +356,8 @@
     ],
     "featured": false,
     "published": true,
-    "order": 7
+    "order": 7,
+    "description": "A series of social media layouts revealing the Campus Expo committee and presenting its members."
   },
   {
     "id": "a007",
@@ -377,7 +385,8 @@
     ],
     "featured": false,
     "published": true,
-    "order": 8
+    "order": 8,
+    "description": "A recap feed layout collecting Campus Expo moments into a format for sharing on social media."
   },
   {
     "id": "a008",
@@ -396,7 +405,8 @@
     "featured": false,
     "published": true,
     "order": 9,
-    "year": "2026"
+    "year": "2026",
+    "description": "A coordinated set of feed designs presenting the SMAGACAMP 2026 committee structure."
   },
   {
     "id": "a009",
@@ -414,7 +424,8 @@
     ],
     "featured": false,
     "published": true,
-    "order": 10
+    "order": 10,
+    "description": "A Campus Expo twibbon frame that lets participants share their involvement through a personal photo."
   },
   {
     "id": "a011",
@@ -433,7 +444,8 @@
     "featured": false,
     "published": true,
     "order": 11,
-    "year": "2024"
+    "year": "2024",
+    "description": "A social media recap for HIMO Clean Up Day 2024, bringing the activity into a shareable visual format."
   },
   {
     "id": "a013",
@@ -451,7 +463,8 @@
     ],
     "featured": false,
     "published": true,
-    "order": 13
+    "order": 13,
+    "description": "An identification card for HIMO SMA Blitar Raya officers, arranged to make their organizational identity clear."
   },
   {
     "id": "a014",
@@ -470,7 +483,8 @@
     "featured": false,
     "published": true,
     "order": 14,
-    "year": "2025"
+    "year": "2025",
+    "description": "An ID card design for participants in the 2025 HIMO reorganization activity."
   },
   {
     "id": "a015",
@@ -494,7 +508,8 @@
     "featured": false,
     "published": true,
     "order": 15,
-    "year": "2025"
+    "year": "2025",
+    "description": "A shirt merchandise design for the 2025 HIMO reorganization, translating the event identity into a wearable graphic."
   },
   {
     "id": "a017",
@@ -558,7 +573,8 @@
     "featured": false,
     "published": true,
     "order": 16,
-    "year": "2025"
+    "year": "2025",
+    "description": "A flyer announcing HIMO reorganization at SMAN 3 Blitar, with the event information organized for quick reading."
   },
   {
     "id": "a021",
@@ -576,7 +592,8 @@
     ],
     "featured": true,
     "published": true,
-    "order": 17
+    "order": 17,
+    "description": "A commissioned visual design for Felisha, developed as an individual request in the portfolio collection."
   },
   {
     "id": "a022",
@@ -594,7 +611,8 @@
     ],
     "featured": false,
     "published": true,
-    "order": 18
+    "order": 18,
+    "description": "An individual design request for Nabila, presented as a standalone commissioned piece."
   },
   {
     "id": "a023",
@@ -632,7 +650,8 @@
     ],
     "featured": false,
     "published": true,
-    "order": 19
+    "order": 19,
+    "description": "A commissioned multi-page design for Savira, arranged as a cohesive document."
   },
   {
     "id": "a025",
@@ -655,7 +674,8 @@
     ],
     "featured": false,
     "published": true,
-    "order": 20
+    "order": 20,
+    "description": "An Instagram story border for OSIS reorganization at SMAN 3 Blitar, framing content with the event identity."
   },
   {
     "id": "a027",
@@ -674,7 +694,8 @@
     "featured": false,
     "published": true,
     "order": 21,
-    "year": "2023"
+    "year": "2023",
+    "description": "A recap feed for the 2023 school Independence Day activities, arranging event moments for social sharing."
   },
   {
     "id": "a028",
@@ -717,7 +738,8 @@
     ],
     "featured": false,
     "published": true,
-    "order": 22
+    "order": 22,
+    "description": "A social media feed presenting the 2023–2024 OSSAGA organizational structure."
   },
   {
     "id": "a034",
@@ -736,7 +758,8 @@
     "featured": false,
     "published": true,
     "order": 23,
-    "year": "2023"
+    "year": "2023",
+    "description": "An identification card for the 27th school anniversary in 2023, created for use during the event."
   },
   {
     "id": "a035",
@@ -755,7 +778,8 @@
     "featured": false,
     "published": true,
     "order": 24,
-    "year": "2024"
+    "year": "2024",
+    "description": "An ID card for the 2024 school Independence Day event, designed to identify participants."
   },
   {
     "id": "a036",
@@ -779,7 +803,8 @@
     "featured": false,
     "published": true,
     "order": 25,
-    "year": "2024"
+    "year": "2024",
+    "description": "A promotional flyer for the 2024 school Independence Day event at SMAN 3 Blitar."
   },
   {
     "id": "a038",
@@ -808,7 +833,8 @@
     "featured": false,
     "published": true,
     "order": 26,
-    "year": "2024"
+    "year": "2024",
+    "description": "A flyer for the 2024 OSIS reorganization, presenting recruitment criteria in a readable layout."
   },
   {
     "id": "a041",
@@ -837,7 +863,8 @@
     "featured": false,
     "published": true,
     "order": 27,
-    "year": "2024"
+    "year": "2024",
+    "description": "A slide-based feed introducing the 2024 OSIS chair and deputy chair candidates."
   },
   {
     "id": "a045",
@@ -855,7 +882,8 @@
     ],
     "featured": false,
     "published": true,
-    "order": 28
+    "order": 28,
+    "description": "A live-report social media design for the PL FM OA activity, intended to share event updates."
   },
   {
     "id": "a046",
@@ -873,7 +901,8 @@
     ],
     "featured": false,
     "published": true,
-    "order": 29
+    "order": 29,
+    "description": "A pamphlet for PL FM's VOC OA activity, presenting the event in a promotional layout."
   },
   {
     "id": "a047",
@@ -891,7 +920,8 @@
     ],
     "featured": false,
     "published": true,
-    "order": 30
+    "order": 30,
+    "description": "A photobooth visual for PL FM OA, providing an event-themed setting for photographs."
   },
   {
     "id": "a048",
@@ -910,7 +940,8 @@
     ],
     "featured": false,
     "published": true,
-    "order": 31
+    "order": 31,
+    "description": "A motion piece for PL FM Trails, presented in video format as part of the organization's visual content."
   },
   {
     "id": "a049",
@@ -928,7 +959,8 @@
     ],
     "featured": false,
     "published": true,
-    "order": 32
+    "order": 32,
+    "description": "A certificate design for PL FM's SEMKOM event, giving the document a formal event identity."
   },
   {
     "id": "a050",
@@ -947,6 +979,7 @@
     ],
     "featured": false,
     "published": true,
-    "order": 33
+    "order": 33,
+    "description": "An animated twibbon for PL FM's DOR activity, designed as a shareable event visual."
   }
 ]

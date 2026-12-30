@@ -17,6 +17,6 @@ export default async function ProjectPage({params}:Props){
   <p className="section-tag">✦ {p.category}</p><h1>{p.title}</h1>
   <div className="detail-meta">{[["Source",p.source],["Organization",p.organization],["Year",p.year],["Role",p.role],["Tools",p.tools?.join(", ")]].map(([label,value])=>value?<div key={label}><small>{label}</small><strong>{value}</strong></div>:null)}</div>
   <div className="detail-gallery">{p.media.map((m,i)=><figure key={m.src+"-"+i}>{m.kind==="video"?<video controls playsInline preload="metadata" src={m.src} aria-label={m.alt}/>:<img src={m.src} alt={m.alt} loading={i?"lazy":"eager"}/>}<figcaption>{m.alt}</figcaption></figure>)}</div>
-  {p.description&&<div className="detail-description"><h2>Project description</h2><p>{p.description}</p></div>}
+  <section className="detail-description"><h2>Design Description</h2><p>{p.description}</p></section>
  </main></>
 }

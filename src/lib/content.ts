@@ -3,7 +3,15 @@ import { defaultProfile } from "@/config/profile";
 import type { Profile, Project } from "@/lib/types";
 import seed from "@/data/projects.json";
 import { getDatabase } from "@/lib/database";
-import { normalizeProjects } from "@/lib/collections";
+import { normalizeProjects as normalizeCollectionProjects } from "@/lib/collections";
+function normalizeProjects(projects: Project[]): Project[] {
+  return normalizeCollectionProjects(projects).map(p => {
+    const bundled = (seed as Project[]).find(item => item.slug === p.slug || item.title === p.title);
+    const context = p.organization ? ` for ${p.organization}` : "";
+    return {...p, description: p.description?.trim() || bundled?.description ||
+      `${p.title} is a ${p.category.toLowerCase()} piece${context} presented in this portfolio.`};
+  });
+}
 export const sanityConfigured = Boolean(process.env.NEXT_PUBLIC_SANITY_PROJECT_ID);
 const client = sanityConfigured ? createClient({
   projectId:process.env.NEXT_PUBLIC_SANITY_PROJECT_ID!,
@@ -49,7 +57,7 @@ export async function getProfile(): Promise<Profile> {
   const socials = {...profile.socials};
   for (const key of ["instagram", "tiktok", "whatsapp", "email"] as const) {
     if (socials[key]?.toLowerCase() === defaultProfile.socials[key].toLowerCase() ||
-      (key === "instagram" && /\/kushermylaa(?:[/?]|$)/i.test(socials[key] || "")) ||
+      (key === "instagram" && /\/kushermyla(?:a)?(?:[/?]|$)/i.test(socials[key] || "")) ||
       (key === "tiktok" && /\/@kushermyla(?:[/?]|$)/i.test(socials[key] || ""))) {
       socials[key] = defaultProfile.socials[key];
     }

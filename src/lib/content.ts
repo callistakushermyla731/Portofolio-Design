@@ -3,6 +3,7 @@ import { defaultProfile } from "@/config/profile";
 import type { Profile, Project } from "@/lib/types";
 import seed from "@/data/projects.json";
 import { getDatabase } from "@/lib/database";
+import { normalizeProjects } from "@/lib/collections";
 export const sanityConfigured = Boolean(process.env.NEXT_PUBLIC_SANITY_PROJECT_ID);
 const client = sanityConfigured ? createClient({
   projectId:process.env.NEXT_PUBLIC_SANITY_PROJECT_ID!,
@@ -18,21 +19,31 @@ export async function getProjects(): Promise<Project[]> {
   const db = getDatabase();
   if (db) {
     const rows = await db`select id, slug, published, sort_order, data from portfolio.projects where published = true order by sort_order asc, id asc`;
-    return rows.map(row => ({...row.data, id:row.id, slug:row.slug, published:row.published, order:row.sort_order}) as Project);
+    return normalizeProjects(rows.map(row => ({...row.data, id:row.id, slug:row.slug, published:row.published, order:row.sort_order}) as Project));
   }
-  if (!client) return seed as Project[];
-  return client.fetch<Project[]>(projectQuery);
+  if (!client) return normalizeProjects(seed as Project[]);
+  return normalizeProjects(await client.fetch<Project[]>(projectQuery));
 }
 export async function getProfile(): Promise<Profile> {
+  let profile: Profile = defaultProfile;
   const db = getDatabase();
   if (db) {
     const rows = await db`select data from portfolio.site_profile where id = 'site' limit 1`;
-    return rows[0] ? rows[0].data as Profile : defaultProfile;
+    profile = rows[0] ? rows[0].data as Profile : defaultProfile;
+  } else if (client) {
+    const published = await client.fetch<Profile | null>(`*[_type == "siteProfile" && !(_id in path("drafts.**"))][0]{
+      name, profession, intro, about, education, interests, skills, tools, socials, "photo":photo.asset->url,
+      experiences[]{name, year, role, description, projectSlugs, "documentation":documentation[].asset->url}
+    }`);
+    if (published) profile = {...defaultProfile, ...Object.fromEntries(Object.entries(published).filter(([,v])=>v != null))} as Profile;
   }
-  if (!client) return defaultProfile;
-  const profile = await client.fetch<Profile | null>(`*[_type == "siteProfile" && !(_id in path("drafts.**"))][0]{
-    name, profession, intro, about, education, interests, skills, tools, socials, "photo":photo.asset->url,
-    experiences[]{name, year, role, description, projectSlugs, "documentation":documentation[].asset->url}
-  }`);
-  return profile ? {...defaultProfile, ...Object.fromEntries(Object.entries(profile).filter(([,v])=>v != null))} as Profile : defaultProfile;
+  const socials = {...profile.socials};
+  for (const key of ["instagram", "tiktok", "whatsapp", "email"] as const) {
+    if (socials[key]?.toLowerCase() === defaultProfile.socials[key].toLowerCase() ||
+      (key === "instagram" && /\/kushermylaa(?:[/?]|$)/i.test(socials[key] || "")) ||
+      (key === "tiktok" && /\/@kushermyla(?:[/?]|$)/i.test(socials[key] || ""))) {
+      socials[key] = defaultProfile.socials[key];
+    }
+  }
+  return {...profile, socials};
 }

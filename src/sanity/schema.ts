@@ -8,7 +8,7 @@ export const schemaTypes = [
     defineField({name:"title", type:"string", validation:r=>r.required()}),
     defineField({name:"slug", type:"slug", options:{source:"title", maxLength:96}, validation:r=>r.required()}),
     defineField({name:"category", type:"string", options:{list:[...categories]}, validation:r=>r.required()}),
-    defineField({name:"source", type:"string", options:{list:["Organization","Independent Design","Personal Commission","Event Project","Academic Project","Other"]}}),
+    defineField({name:"source", type:"string", options:{list:["Organization","Design by Request","Personal Commission","Event Project","Academic Project","Other"]}}),
     text("organization"), text("year"), text("role"), strings("tools"),
     defineField({name:"media", type:"array", of:[defineArrayMember({type:"object", name:"mediaItem", fields:[
       defineField({name:"image", type:"image", options:{hotspot:true}}),

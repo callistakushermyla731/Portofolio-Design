@@ -12,7 +12,7 @@ const special={
   a044:["PL FM — Seminar Background","pl-fm","Event Visual Design"]
 };
 function category(s,group){
- if(group==="Orderan") return "Independent Design Projects";
+ if(group==="Orderan") return "Design by Request";
  if(/video|trails|\.mp4/i.test(s)) return "Video Editing";
  if(/banner|pamflet|poster|flyer|announcement/i.test(s)) return "Poster & Banner";
  if(/booklet|slide/i.test(s)) return "Presentation Design";
@@ -30,7 +30,7 @@ for(const item of manifest){
  const sourceLabel=item.group==="Orderan"?"Personal Commission":item.group.startsWith("BEN")?"Event Project":"Organization";
  if(!p){
    const sp=special[item.id];
-   const title=sp?.[0] || (item.group==="Orderan"?"Independent Design — "+label.replace(/^Orderan\s*-\s*/i,""):item.group+" — "+label);
+   const title=sp?.[0] || (item.group==="Orderan"?"Design by Request — "+label.replace(/^Orderan\s*-\s*/i,""):item.group+" — "+label);
    let slug=sp?.[1] || slugify(title);
    if(projects.some(x=>x.slug===slug)) slug+="-"+item.id;
    p={id:item.id,title,slug,category:sp?.[2]||cat,source:sourceLabel,organization:orgs[item.group]||"",media:[],featured:["a002","a003","a044","a021"].includes(item.id),published:true,order:100+projects.length};

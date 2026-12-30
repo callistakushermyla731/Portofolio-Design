@@ -436,24 +436,6 @@
     "year": "2024"
   },
   {
-    "id": "a012",
-    "title": "HIMO — ID CARD PENGURUS HIMO SMA BLITAR RAYA (2)",
-    "slug": "himo-id-card-pengurus-himo-sma-blitar-raya-2",
-    "category": "Event Visual Design",
-    "source": "Organization",
-    "organization": "HIMO SMA Blitar Raya",
-    "media": [
-      {
-        "src": "/assets/a012.webp",
-        "alt": "HIMO — ID CARD PENGURUS HIMO SMA BLITAR RAYA (2) — ID CARD HIMO.png",
-        "kind": "image"
-      }
-    ],
-    "featured": false,
-    "published": true,
-    "order": 12
-  },
-  {
     "id": "a013",
     "title": "HIMO — ID CARD PENGURUS HIMO SMA BLITAR RAYA",
     "slug": "himo-id-card-pengurus-himo-sma-blitar-raya",
@@ -580,15 +562,15 @@
   },
   {
     "id": "a021",
-    "title": "Independent Design — Felisha",
+    "title": "Design by Request — Felisha",
     "slug": "independent-design-felisha",
-    "category": "Independent Design Projects",
+    "category": "Design by Request",
     "source": "Personal Commission",
     "organization": "",
     "media": [
       {
         "src": "/assets/a021.webp",
-        "alt": "Independent Design — Felisha — Orderan - Felisha.png",
+        "alt": "Design by Request — Felisha — Orderan - Felisha.png",
         "kind": "image"
       }
     ],
@@ -598,15 +580,15 @@
   },
   {
     "id": "a022",
-    "title": "Independent Design — Nabila",
+    "title": "Design by Request — Nabila",
     "slug": "independent-design-nabila",
-    "category": "Independent Design Projects",
+    "category": "Design by Request",
     "source": "Personal Commission",
     "organization": "",
     "media": [
       {
         "src": "/assets/a022.webp",
-        "alt": "Independent Design — Nabila — Orderan - Nabila.png",
+        "alt": "Design by Request — Nabila — Orderan - Nabila.png",
         "kind": "image"
       }
     ],
@@ -616,35 +598,35 @@
   },
   {
     "id": "a023",
-    "title": "Independent Design — Savira",
+    "title": "Design by Request — Savira",
     "slug": "independent-design-savira",
-    "category": "Independent Design Projects",
+    "category": "Design by Request",
     "source": "Personal Commission",
     "organization": "",
     "media": [
       {
         "src": "/assets/a023-1.webp",
-        "alt": "Independent Design — Savira — Orderan - Savira.pdf · a023-1.webp",
+        "alt": "Design by Request — Savira — Orderan - Savira.pdf · a023-1.webp",
         "kind": "image"
       },
       {
         "src": "/assets/a023-2.webp",
-        "alt": "Independent Design — Savira — Orderan - Savira.pdf · a023-2.webp",
+        "alt": "Design by Request — Savira — Orderan - Savira.pdf · a023-2.webp",
         "kind": "image"
       },
       {
         "src": "/assets/a023-3.webp",
-        "alt": "Independent Design — Savira — Orderan - Savira.pdf · a023-3.webp",
+        "alt": "Design by Request — Savira — Orderan - Savira.pdf · a023-3.webp",
         "kind": "image"
       },
       {
         "src": "/assets/a023-4.webp",
-        "alt": "Independent Design — Savira — Orderan - Savira.pdf · a023-4.webp",
+        "alt": "Design by Request — Savira — Orderan - Savira.pdf · a023-4.webp",
         "kind": "image"
       },
       {
         "src": "/assets/a023-5.webp",
-        "alt": "Independent Design — Savira — Orderan - Savira.pdf · a023-5.webp",
+        "alt": "Design by Request — Savira — Orderan - Savira.pdf · a023-5.webp",
         "kind": "image"
       }
     ],

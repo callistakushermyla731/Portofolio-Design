@@ -4,6 +4,8 @@ import { ArrowUpRight, Mail, MessageCircle, Palette, Pencil, Monitor } from "luc
 import type { Profile, Project } from "@/lib/types";
 import { Flower, Sparkle } from "./Decor";
 import Link from "next/link";
+import { collections } from "@/lib/collections";
+import { BrandMark } from "./Decor";
 function Reveal({children}:{children:React.ReactNode}){
  const reduce=useReducedMotion();
  return <motion.div initial={reduce?false:{opacity:0,y:20}} whileInView={{opacity:1,y:0}} viewport={{once:true,amount:.12}} transition={{duration:.45}}>{children}</motion.div>
@@ -21,9 +23,10 @@ export function Journey({profile,projects}:{profile:Profile;projects:Project[]})
  return <section id="journey" className="journey section-pad"><Reveal><p className="section-tag">✦ ORGANIZATIONS & EVENTS</p><h2>My Creative Journey<span className="heading-dot">.</span></h2>
   <div className="timeline">{profile.experiences.map((e,i)=>{
    const related=projects.find(p=>e.projectSlugs?.includes(p.slug));
+   const collection=collections.find(c=>c.id!=="other" && c.match(related || {organization:e.name,source:"",category:"Other Creative Works"} as Project));
    return <article className="journey-card" key={e.name+"-"+i}><span className="year-tag">{e.year}</span><h3>{e.name}</h3><strong>{e.role}</strong><p>{e.description}</p>
     {e.documentation?.length? <div className="journey-images">{e.documentation.map((src,j)=><img key={src} src={src} alt={e.name+" documentation "+(j+1)} loading="lazy"/>)}</div>:null}
-    {related&&<a href={"/projects/"+related.slug}>View related work <ArrowUpRight size={16}/></a>}</article>
+    {collection&&<Link href={"/?collection="+collection.id+"#works"}>View related work <ArrowUpRight size={16}/></Link>}</article>
   })}</div>
  </Reveal></section>
 }
@@ -40,6 +43,9 @@ const socialIcons={instagram:Instagram,linkedin:Linkedin,tiktok:TikTok,whatsapp:
 function safeUrl(url:string){return /^https:\/\//i.test(url)?url:"#contact"}
 function contactLabel(key:string,value:string){
  if(key==="email")return value;
+ if(key==="whatsapp" && value==="https://wa.me/6281357581800")return "081357581800";
+ if(key==="instagram" && value.includes("kushermylaa"))return "@kushermylaa";
+ if(key==="tiktok" && value.includes("kushermyla"))return "kushermyla";
  try{const u=new URL(value);return key==="whatsapp"?u.pathname.slice(1):u.pathname.replace(/^\//,"").replace(/\/$/,"")}catch{return key}
 }
 export function Contact({profile}:{profile:Profile}){
@@ -56,31 +62,11 @@ export function Contact({profile}:{profile:Profile}){
 }
 export function Marquee(){return <div className="marquee" aria-label="Design, create, explore, inspire, repeat"><div aria-hidden="true">{Array.from({length:6},(_,i)=><span key={i}>DESIGN <Sparkle/> CREATE <Sparkle/> EXPLORE <Sparkle/> INSPIRE <Sparkle/> REPEAT <Sparkle/></span>)}</div></div>}
 export function Footer({profile}:{profile:Profile}){
- return <footer><span>© {profile.name} · Creative World</span><div className="footer-links">
+ return <footer><span className="footer-brand"><BrandMark/> © {profile.name} · Creative World</span><div className="footer-links">
   {(Object.keys(socialIcons) as (keyof typeof socialIcons)[]).map(key=>{
    const value=profile.socials[key]; if(!value)return null;
    return <a key={key} href={key==="email"?"mailto:"+value:safeUrl(value)} target={key==="email"?undefined:"_blank"} rel="noopener noreferrer">{key}</a>
   })}
   <Link href="/studio">Studio</Link><a href="#home">Back to top ↑</a>
  </div></footer>
-}
-export function Spotlights({projects}:{projects:Project[]}){
- const independent=projects.filter(p=>p.source==="Personal Commission"||p.source==="Independent Design");
- const event=projects.find(p=>p.slug==="ben-carnival");
- return <>
-  {independent.length>0&&<section className="independent section-pad">
-   <p className="section-tag">✦ BRIEF-BASED EXPLORATIONS</p><h2>Independent Projects<span className="heading-dot">.</span></h2>
-   <p className="section-copy">Design explorations created in response to personal requests and visual briefs.</p>
-   <div className="independent-grid">{independent.map(p=><Link href={"/projects/"+p.slug} key={p.id}>
-    {p.media[0]&&<img src={p.media[0].src} alt={p.media[0].alt} loading="lazy"/>}<strong>{p.title} ↗</strong>
-   </Link>)}</div>
-  </section>}
-  {event&&<section className="event-spotlight section-pad">
-   <div><p className="section-tag">✦ EVENT DESIGN SPOTLIGHT</p><h2>BEN Carnival<span className="heading-dot">.</span></h2>
-    <p className="section-copy">Digital banner design for BEN Carnival SMAN 3 Blitar.</p>
-    <Link className="button primary" href={"/projects/"+event.slug}>View project <ArrowUpRight size={18}/></Link>
-   </div>
-   {event.media[0]&&<img src={event.media[0].src} alt={event.media[0].alt} loading="lazy"/>}
-  </section>}
- </>
 }

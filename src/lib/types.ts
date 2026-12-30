@@ -1,4 +1,4 @@
-export const categories = ["Social Media Design", "Poster & Banner", "Branding & Visual Identity", "Presentation Design", "Video Editing", "Event Visual Design", "Independent Design Projects", "Other Creative Works"] as const;
+export const categories = ["Social Media Design", "Poster & Banner", "Branding & Visual Identity", "Presentation Design", "Video Editing", "Event Visual Design", "Design by Request", "Other Creative Works"] as const;
 export type Category = typeof categories[number];
 export type Media = { src: string; alt: string; kind?: "image" | "video"; poster?: string };
 export type Project = {

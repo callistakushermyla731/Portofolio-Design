@@ -25,7 +25,7 @@ export function Hero({profile}:{profile:Profile}){
   {!reduce&&<motion.div className="cursor-sparkle" style={{x:cursorX,y:cursorY,opacity:cursorOpacity}}><Sparkle/></motion.div>}
   <div className="hero-inner">
    <motion.div className="hero-copy" initial={reduce?false:{opacity:0,y:18}} animate={{opacity:1,y:0}} transition={{duration:.55}}>
-    <div className="hero-kicker"><span className="kicker-dot"/> CREATIVE PORTFOLIO <span className="kicker-line"/> VOL. 01</div>
+    <div className="hero-kicker"><span className="kicker-dot"/> CREATIVE PORTFOLIO</div>
     <p className="greeting">HEY THERE! WELCOME TO MY CREATIVE WORLD!</p>
     <h1>Hi, I’m <span>{profile.name.split(" ")[0]}!</span></h1>
     <p className="hero-profession">{profile.profession}</p>
@@ -38,10 +38,10 @@ export function Hero({profile}:{profile:Profile}){
      <div className="back-paper"/>
      <motion.figure className="polaroid" whileHover={reduce?undefined:{rotate:0,scale:1.025}}>
       <span className="tape"/><div className="portrait-wrap"><Image src={profile.photo || "/assets/a001.webp"} alt={"Portrait of "+profile.name} fill sizes="(max-width: 650px) 30vw, 340px" preload/></div>
-      <figcaption>{profile.name} <span>♡</span></figcaption>
+      <figcaption>{profile.name}</figcaption>
      </motion.figure>
      <motion.button className="flower-sticker" drag={!reduce} dragConstraints={{left:-28,right:28,top:-28,bottom:28}} dragSnapToOrigin aria-label="Reveal a creative note" onClick={()=>setNote(!note)}><Flower/></motion.button>
-     <span className="art-label">✳ creative soul</span>
+     <span className="art-label">creative soul</span>
      {note&&<div className="sticker-note" role="status">A little color goes a long way!</div>}
     </motion.div>
    </motion.div>

@@ -41,6 +41,7 @@ function Instagram(){return <svg width="19" height="19" viewBox="0 0 24 24" fill
 function Linkedin(){return <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 9h4v12H4zM6 3a2.3 2.3 0 1 0 0 4.6A2.3 2.3 0 0 0 6 3zm5 6h4v1.7c.7-1.2 2-2 3.6-2 3 0 4.4 1.9 4.4 5.4V21h-4v-6.2c0-1.6-.4-2.6-1.8-2.6-1.5 0-2.2 1-2.2 2.6V21h-4z"/></svg>}
 function TikTok(){return <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 2h3c.4 3 2 4.7 5 5v3a9 9 0 0 1-5-1.6V16a6 6 0 1 1-6-6v3a3 3 0 1 0 3 3z"/></svg>}
 const socialIcons={instagram:Instagram,linkedin:Linkedin,tiktok:TikTok,whatsapp:MessageCircle,email:Mail};
+const socialLabels={instagram:"Instagram",linkedin:"LinkedIn",tiktok:"TikTok",whatsapp:"WhatsApp",email:"Email"};
 function safeUrl(url:string){return /^https:\/\//i.test(url)?url:"#contact"}
 function contactLabel(key:string,value:string){
  if(key==="email")return value;
@@ -56,7 +57,7 @@ export function Contact({profile}:{profile:Profile}){
    <a className="button primary" href={"mailto:"+profile.socials.email}><Mail size={18}/> Email me</a>
    <div className="social-links">{(Object.keys(socialIcons) as (keyof typeof socialIcons)[]).map(key=>{
     const Icon=socialIcons[key], value=profile.socials[key]; if(!value)return null;
-    return <a key={key} href={key==="email"?"mailto:"+value:safeUrl(value)} target={key==="email"?undefined:"_blank"} rel="noopener noreferrer"><Icon/><span>{key} · {contactLabel(key,value)}</span><ArrowUpRight size={14}/></a>
+    return <a key={key} href={key==="email"?"mailto:"+value:safeUrl(value)} target={key==="email"?undefined:"_blank"} rel="noopener noreferrer"><Icon/><span>{socialLabels[key]} · {contactLabel(key,value)}</span><ArrowUpRight size={14}/></a>
    })}</div>
   </div>
  </div></Reveal></section>

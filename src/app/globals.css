@@ -156,6 +156,7 @@ h2{font-size:clamp(40px,5.2vw,76px);letter-spacing:-.055em}
 .social-links{margin-top:22px}
 .social-links a{display:flex;align-items:center;gap:7px;padding:8px 12px;border:var(--line);border-radius:24px;background:var(--cream);font-size:13px;font-weight:700;text-transform:capitalize}
 .social-links a:hover{background:var(--yellow)}
+.social-links a{text-transform:none}
 footer{display:flex;gap:18px;justify-content:space-between;align-items:center;padding:22px 6%;background:var(--ink);color:white;font-size:13px}
 .welcome-dialog{padding:0;width:min(390px,calc(100% - 32px));color:var(--ink);margin:auto;position:fixed}
 .welcome-dialog::backdrop{background:#28203d40;backdrop-filter:blur(2px)}

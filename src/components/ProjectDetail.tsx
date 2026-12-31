@@ -73,7 +73,7 @@ export function ProjectDetail({ project, prev, next }: { project: Project; prev:
   return (
     <div className={"detail-page tone-" + tone}>
       <div className="detail-pattern" aria-hidden="true"/>
-      <span className="detail-ghost" aria-hidden="true">{project.category.split(" ")[0]}</span>
+      <span className="detail-ghost" aria-hidden="true" data-parallax="0.14">{project.category.split(" ")[0]}</span>
       <div className="detail-inner">
         <Link className="back-link" href="/works"><ArrowLeft size={18}/> {t("detail.back")}</Link>
 

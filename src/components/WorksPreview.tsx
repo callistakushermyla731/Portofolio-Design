@@ -6,13 +6,14 @@ import type { Project } from "@/lib/types";
 import { useLang } from "@/lib/i18n";
 import { Reveal } from "./Reveal";
 import { WorkCard } from "./WorkCard";
+import { ScrollRail } from "./ScrollRail";
 
 export function WorksPreview({ projects }: { projects: Project[] }) {
   const { t } = useLang();
-  const preview = useMemo(() => {
+  const ordered = useMemo(() => {
     const picks = projects.filter(project => project.featured);
     const rest = projects.filter(project => !project.featured);
-    return [...picks, ...rest].slice(0, 3);
+    return [...picks, ...rest];
   }, [projects]);
 
   return (
@@ -32,14 +33,16 @@ export function WorksPreview({ projects }: { projects: Project[] }) {
         </Reveal>
       </div>
 
-      {preview.length > 0 ? (
-        <div className="works-grid preview-grid">
-          {preview.map((project, index) => (
-            <Reveal key={project.id} variant="up" delay={index * 0.07} className="project-cell">
-              <WorkCard project={project}/>
-            </Reveal>
-          ))}
-        </div>
+      {ordered.length > 0 ? (
+        <Reveal variant="up" delay={0.05}>
+          <ScrollRail label={t("works.title")}>
+            {ordered.map(project => (
+              <div className="rail-cell" key={project.id}>
+                <WorkCard project={project}/>
+              </div>
+            ))}
+          </ScrollRail>
+        </Reveal>
       ) : (
         <div className="works-empty">
           <h3>{t("works.emptyTitle")}</h3>

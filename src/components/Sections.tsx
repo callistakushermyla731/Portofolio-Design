@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { ArrowDown, ArrowRight, ArrowUp, ArrowUpRight, Check, Copy, Mail, MessageCircle, Music2, Send } from "lucide-react";
+import { ArrowDown, ArrowRight, ArrowUp, ArrowUpRight, Mail, MessageCircle, Music2, Send } from "lucide-react";
 import type { Profile, Project } from "@/lib/types";
 import { collections } from "@/lib/collections";
 import { localizeProfile, useLang } from "@/lib/i18n";
@@ -192,21 +192,18 @@ function safeUrl(value: string) {
 export function Contact({ profile }: { profile: Profile }) {
   const { t } = useLang();
   const { email } = profile.socials;
-  const [copied, setCopied] = useState(false);
+  const [launched, setLaunched] = useState(false);
   const timer = useRef<number | undefined>(undefined);
 
   useEffect(() => () => window.clearTimeout(timer.current), []);
 
-  async function copyEmail() {
-    try {
-      await navigator.clipboard.writeText(email);
-      setCopied(true);
-      notify(t("contact.copiedToast"));
-      window.clearTimeout(timer.current);
-      timer.current = window.setTimeout(() => setCopied(false), 2000);
-    } catch {
-      notify(email);
-    }
+  const mailto = "mailto:" + email + "?subject=" + encodeURIComponent(t("contact.mailSubject")) + "&body=" + encodeURIComponent(t("contact.mailBody"));
+
+  function openMail() {
+    setLaunched(true);
+    notify(t("contact.openingToast"));
+    window.clearTimeout(timer.current);
+    timer.current = window.setTimeout(() => setLaunched(false), 1600);
   }
 
   return (
@@ -232,10 +229,9 @@ export function Contact({ profile }: { profile: Profile }) {
             </Reveal>
             <Reveal variant="up" delay={0.18}>
               <div className="contact-actions">
-                <a className="button primary" href={`mailto:${email}`}>{t("contact.emailMe")} <Send size={17}/></a>
-                <button type="button" className="button secondary copy-btn" onClick={copyEmail}>
-                  {copied ? <>{t("contact.copied")} <Check size={17}/></> : <>{t("contact.copyEmail")} <Copy size={17}/></>}
-                </button>
+                <a className={"button primary mail-btn" + (launched ? " is-launching" : "")} href={mailto} onClick={openMail}>
+                  {t("contact.emailMe")} <Send size={17}/>
+                </a>
               </div>
               <p className="contact-email-line"><Mail size={15}/> {email}</p>
             </Reveal>

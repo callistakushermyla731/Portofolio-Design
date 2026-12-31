@@ -14,11 +14,11 @@ export function CertificatesView({ certificates }: { profile: Profile; certifica
     <>
       <Navigation detail/>
       <main id="main" className="certificates-page">
-        <div className="cert-rays" aria-hidden="true"/>
+        <div className="cert-rays" aria-hidden="true" data-parallax="-0.05"/>
         <div className="cert-dots" aria-hidden="true"/>
         <Sparkle className="cert-deco cert-deco-a"/>
         <Sparkle className="cert-deco cert-deco-b"/>
-        <span className="cert-ghost" aria-hidden="true">PROUD</span>
+        <span className="cert-ghost" aria-hidden="true" data-parallax="0.14">PROUD</span>
         <div className="cert-inner">
           <Link className="back-link" href="/"><ArrowLeft size={18}/> {t("works.backHome")}</Link>
           <header className="cert-head">

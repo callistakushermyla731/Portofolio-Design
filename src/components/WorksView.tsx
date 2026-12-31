@@ -14,8 +14,8 @@ export function WorksView({ projects }: { profile: Profile; projects: Project[] 
     <>
       <Navigation detail/>
       <main id="main" className="works-page">
-        <div className="works-blob works-blob-a" aria-hidden="true"/>
-        <div className="works-blob works-blob-b" aria-hidden="true"/>
+        <div className="works-blob works-blob-a" aria-hidden="true" data-parallax="0.09"/>
+        <div className="works-blob works-blob-b" aria-hidden="true" data-parallax="-0.07"/>
         <div className="cert-inner">
           <Link className="back-link" href="/"><ArrowLeft size={18}/> {t("works.backHome")}</Link>
           <header className="cert-head">

@@ -8,11 +8,7 @@ import { useLang } from "@/lib/i18n";
 import { Sparkle } from "./Decor";
 import { WorkCard } from "./WorkCard";
 
-const PAGE_SIZE = 9;
-
-function ArrowDownIcon() {
-  return <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 5v14m-6-6 6 6 6-6"/></svg>;
-}
+const END_NOTE_MIN = 9;
 
 export function WorksGallery({ projects }: { projects: Project[] }) {
   const { t } = useLang();
@@ -22,16 +18,11 @@ export function WorksGallery({ projects }: { projects: Project[] }) {
   const [collectionId, setCollectionId] = useState<string | null>(null);
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("all");
-  const [limit, setLimit] = useState(PAGE_SIZE);
-
   useEffect(() => {
     const requested = params.get("collection");
     const valid = collections.some(item => item.id === requested) ? requested : null;
     setCollectionId(valid);
-    setLimit(PAGE_SIZE);
   }, [params]);
-
-  useEffect(() => { setLimit(PAGE_SIZE); }, [query, category, collectionId]);
 
   const activeCollection = collections.find(item => item.id === collectionId) || null;
   const categories = useMemo(() => {
@@ -51,7 +42,7 @@ export function WorksGallery({ projects }: { projects: Project[] }) {
     });
   }, [published, activeCollection, category, query]);
 
-  const visible = filtered.slice(0, limit);
+  const visible = filtered;
   const isFiltered = Boolean(activeCollection) || category !== "all" || Boolean(query.trim());
   const countLabel = t(filtered.length === 1 ? "works.countOne" : "works.countMany", { n: filtered.length });
 
@@ -107,14 +98,7 @@ export function WorksGallery({ projects }: { projects: Project[] }) {
             ))}
           </div>
 
-          {filtered.length > visible.length && (
-            <div className="load-more-wrap">
-              <button type="button" className="button secondary load-more" onClick={() => setLimit(value => value + PAGE_SIZE)}>
-                {t("works.loadMore")} <span className="load-count">{visible.length} / {filtered.length}</span> <ArrowDownIcon/>
-              </button>
-            </div>
-          )}
-          {filtered.length <= visible.length && filtered.length > PAGE_SIZE && (
+          {filtered.length > END_NOTE_MIN && (
             <p className="end-note">{t("works.endNote", { n: filtered.length })} <Sparkle/></p>
           )}
         </>

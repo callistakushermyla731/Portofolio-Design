@@ -3252,3 +3252,180 @@ dialog.cert-dialog::backdrop { background: rgba(36, 26, 58, .74); backdrop-filte
   .cert-preview-empty { padding: clamp(18px, 3.4vh, 44px) clamp(20px, 4vw, 44px); gap: clamp(8px, 1.6vh, 12px); }
   .cert-preview-empty .certs-empty-art { width: clamp(96px, 19vh, 156px); }
 }
+
+/* ============================================================
+   FINAL PASS: preview rails, parallax + snap, seam marquees
+   ============================================================ */
+
+/* --- preview rails (home works & certificates) --- */
+.works-preview > .reveal,
+.cert-preview > .reveal { width: 100%; min-width: 0; }
+.rail-shell { position: relative; z-index: 2; width: 100%; max-width: 1120px; margin: 0 auto; }
+.rail {
+  display: flex;
+  align-items: stretch;
+  gap: clamp(14px, 1.8vw, 24px);
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity;
+  scroll-padding-left: 6px;
+  scroll-behavior: smooth;
+  padding: 16px 6px 24px;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.rail::-webkit-scrollbar { display: none; }
+.rail-cell { flex: 0 0 min(78vw, 300px); min-width: 0; display: flex; scroll-snap-align: start; }
+.rail-cell > * { flex: 1; min-width: 0; }
+.cert-preview .rail-cell > .cert-card { flex: 1; min-width: 0; }
+
+.rail-btn {
+  position: absolute;
+  top: 50%;
+  z-index: 5;
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  background: var(--paper-2);
+  color: var(--ink);
+  border: var(--line);
+  border-radius: 50%;
+  box-shadow: 3px 4px 0 var(--ink);
+  transform: translateY(-50%);
+  cursor: pointer;
+  transition: transform .2s ease, box-shadow .2s ease, opacity .2s ease;
+}
+.rail-prev { left: -20px; }
+.rail-next { right: -20px; }
+.rail-btn:hover:not(:disabled) { transform: translateY(-50%) scale(1.07); }
+.rail-btn:active:not(:disabled) { transform: translateY(-50%) translate(1px, 1px); box-shadow: 1px 1px 0 var(--ink); }
+.rail-btn:disabled { opacity: .35; cursor: default; box-shadow: 1px 2px 0 var(--ink); }
+
+@media (max-width: 1024px) {
+  .rail-btn { display: none; }
+  .rail { padding: 14px 2px 20px; scroll-padding-left: 2px; }
+}
+@media (min-width: 1025px) {
+  .rail-cell { flex: 0 0 clamp(240px, 26vw, 332px); }
+}
+
+/* --- seam marquees: rotated looping text band covering section boundaries --- */
+.seam {
+  position: relative;
+  z-index: 9;
+  height: 0;
+  pointer-events: none;
+}
+.seam-band {
+  position: absolute;
+  left: -2%;
+  top: 0;
+  width: 104%;
+  transform: translateY(-50%) rotate(-1.3deg);
+  background: var(--yellow);
+  border-top: var(--line);
+  border-bottom: var(--line);
+  box-shadow: 0 6px 0 rgba(36, 26, 58, .16);
+  padding: clamp(8px, 1.2vh, 13px) 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.seam-band.seam-flip { transform: translateY(-50%) rotate(1.3deg); }
+.seam-yellow { background: var(--yellow); }
+.seam-pink { background: var(--pink); }
+.seam-sky { background: var(--sky); }
+.seam-mint { background: var(--mint); }
+.seam-peach { background: var(--peach); }
+
+.seam-inline {
+  position: relative;
+  z-index: 6;
+  height: auto;
+  margin: clamp(8px, 1.4vh, 16px) 0 clamp(12px, 1.8vh, 20px);
+  pointer-events: none;
+}
+.seam-inline .seam-band {
+  position: relative;
+  left: -1%;
+  top: auto;
+  width: 102%;
+  transform: rotate(-1.3deg);
+  padding: 8px 0;
+  box-shadow: 0 4px 0 rgba(36, 26, 58, .16);
+}
+.seam-inline .seam-band.seam-flip { transform: rotate(1.3deg); }
+.seam-inline .marquee-item { font-size: clamp(16px, 1.6vw, 22px); }
+.seam-inline .marquee-star { width: 17px; height: 17px; }
+
+/* --- snap stops for the dedicated pages --- */
+@media (min-width: 1025px) {
+  .works-archive, .certs-archive { scroll-snap-type: y proximity; scroll-padding-top: 4px; }
+  .works-archive .project-cell,
+  .certs-archive .cert-cell { scroll-snap-align: start; scroll-margin-top: 6px; }
+  .detail-inner > header,
+  .detail-inner > section { scroll-snap-align: start; scroll-margin-top: calc(var(--header-h) + 10px); }
+}
+
+/* ============================================================
+   FINAL PASS 2: tidy seams, smooth snap stops, flow galleries, single mail button
+   ============================================================ */
+.rail { scroll-behavior: auto; }
+
+/* seam bands: straight, full-bleed, never cut at an angle */
+.seam-band,
+.seam-band.seam-flip { left: 0; width: 100%; transform: translateY(-50%); }
+
+/* single interactive email button */
+.mail-btn { position: relative; overflow: hidden; will-change: transform; }
+.mail-btn svg { transition: transform .28s cubic-bezier(.34,1.56,.64,1); }
+.mail-btn:hover svg { transform: translate(4px, -4px) rotate(-10deg); }
+.mail-btn:active { transform: translateY(1px) scale(.97); }
+.mail-btn.is-launching { animation: mailPress .55s cubic-bezier(.34,1.56,.64,1); }
+.mail-btn.is-launching svg { animation: planeFly .85s cubic-bezier(.45,0,.55,1); }
+@keyframes mailPress {
+  0% { transform: scale(1); }
+  35% { transform: scale(.93) rotate(-1.5deg); }
+  100% { transform: scale(1); }
+}
+@keyframes planeFly {
+  0% { transform: translate(0, 0) rotate(0); opacity: 1; }
+  35% { transform: translate(18px, -16px) rotate(-16deg); opacity: 0; }
+  36% { transform: translate(-16px, 14px) rotate(12deg); opacity: 0; }
+  62% { transform: translate(-16px, 14px) rotate(12deg); opacity: 0; }
+  100% { transform: translate(0, 0) rotate(0); opacity: 1; }
+}
+
+@media (min-width: 1025px) {
+  /* smooth section stops: mandatory snap on home with always-stop, proximity on detail */
+  html { scroll-snap-type: none; }
+  html:has(.home-main) { scroll-snap-type: y mandatory; }
+  html:has(.detail-page) { scroll-snap-type: y proximity; }
+  .home-main > section,
+  .home-main + .site-footer { scroll-snap-stop: always; }
+  .works-archive, .certs-archive { scroll-snap-type: none; }
+  .works-archive .project-cell,
+  .certs-archive .cert-cell { scroll-snap-align: none; scroll-margin-top: 0; }
+
+  /* works & certificates pages: normal flow, all items, plain page scroll to bottom */
+  .works-page,
+  .certificates-page {
+    height: auto;
+    min-height: 100svh;
+    display: block;
+    overflow: clip;
+    padding: calc(var(--header-h) + clamp(16px, 3vw, 30px)) clamp(20px, 6vw, 92px) clamp(48px, 6vw, 84px);
+  }
+  .works-page .cert-inner,
+  .certificates-page .cert-inner { display: block; flex: none; min-height: 0; width: 100%; max-width: 1320px; margin: 0 auto; }
+  .works-page .works-archive,
+  .certs-archive { flex: none; min-height: 0; overflow: visible; padding: 0; margin: 0; scrollbar-width: auto; }
+  .works-page .works-archive { max-width: none; }
+}
+
+/* hero art label: moved to top-right so it never covers the polaroid name */
+.art-label { left: auto; right: 0; top: 5%; bottom: auto; transform: rotate(4deg); }
+@media (max-width: 1024px) {
+  .art-label { left: auto; right: 0; top: 2%; bottom: auto; }
+}

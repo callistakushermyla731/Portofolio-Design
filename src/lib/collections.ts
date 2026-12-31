@@ -1,12 +1,14 @@
 import type { Project } from "./types";
 
+type CollectionInput = { organization?: string; source?: string; category?: string };
+
 export const collections = [
-  { id: "ossaga", label: "OSIS SMAN 3 Blitar (OSSAGA)", match: (p: Project) => /OSIS SMAN 3 Blitar|OSSAGA/i.test(p.organization || "") },
-  { id: "himo", label: "HIMO SMA Blitar Raya", match: (p: Project) => /HIMO/i.test(p.organization || "") },
-  { id: "campus-expo", label: "Campus Expo SMAN 3 Blitar", match: (p: Project) => /Campus Expo/i.test(p.organization || "") },
-  { id: "pl-fm", label: "UKM Radio PL FM Politeknik Negeri Malang", match: (p: Project) => /PL FM/i.test(p.organization || "") },
-  { id: "request", label: "Design by Request", match: (p: Project) => p.source === "Personal Commission" || p.category === "Design by Request" },
-  { id: "other", label: "Other Events", match: (p: Project) => !/OSIS SMAN 3 Blitar|OSSAGA|HIMO|Campus Expo|PL FM/i.test(p.organization || "") && p.source !== "Personal Commission" && p.category !== "Design by Request" },
+  { id: "ossaga", label: "OSIS SMAN 3 Blitar (OSSAGA)", match: (p: CollectionInput) => /OSIS SMAN 3 Blitar|OSSAGA/i.test(p.organization || "") },
+  { id: "himo", label: "HIMO SMA Blitar Raya", match: (p: CollectionInput) => /HIMO/i.test(p.organization || "") },
+  { id: "campus-expo", label: "Campus Expo SMAN 3 Blitar", match: (p: CollectionInput) => /Campus Expo/i.test(p.organization || "") },
+  { id: "pl-fm", label: "UKM Radio PL FM Politeknik Negeri Malang", match: (p: CollectionInput) => /PL FM/i.test(p.organization || "") },
+  { id: "request", label: "Design by Request", match: (p: CollectionInput) => p.source === "Personal Commission" || p.category === "Design by Request" },
+  { id: "other", label: "Other Events", match: (p: CollectionInput) => !/OSIS SMAN 3 Blitar|OSSAGA|HIMO|Campus Expo|PL FM/i.test(p.organization || "") && p.source !== "Personal Commission" && p.category !== "Design by Request" },
 ] as const;
 
 export function normalizeProjects(projects: Project[]): Project[] {

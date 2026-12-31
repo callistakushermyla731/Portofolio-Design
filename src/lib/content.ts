@@ -1,7 +1,9 @@
 import { createClient } from "next-sanity";
 import { defaultProfile } from "@/config/profile";
-import type { Profile, Project } from "@/lib/types";
+import type { Certificate, Profile, Project } from "@/lib/types";
 import seed from "@/data/projects.json";
+import certificateSeed from "@/data/certificates.json";
+import { normalizeCertificateRow } from "@/lib/admin";
 import { getDatabase } from "@/lib/database";
 import { normalizeProjects as normalizeCollectionProjects } from "@/lib/collections";
 function normalizeProjects(projects: Project[]): Project[] {
@@ -29,14 +31,29 @@ export async function getProjects(): Promise<Project[]> {
     try {
       const rows = await db`select id, slug, published, sort_order, data from portfolio.projects where published = true order by sort_order asc, id asc`;
       return normalizeProjects(rows.map(row => ({...row.data, id:row.id, slug:row.slug, published:row.published, order:row.sort_order}) as Project));
-    } catch {
-      console.error("Portfolio database unavailable; using bundled projects.");
+    } catch (error) {
+      console.error("Portfolio database unavailable; using bundled projects:", error);
       return normalizeProjects(seed as Project[]);
     }
   }
   if (!client) return normalizeProjects(seed as Project[]);
   return normalizeProjects(await client.fetch<Project[]>(projectQuery));
 }
+export async function getCertificates(): Promise<Certificate[]> {
+  const db = getDatabase();
+  if (db) {
+    try {
+      const rows = await db`select id, published, sort_order, data from portfolio.certificates where published = true order by sort_order asc, id asc`;
+      return rows.map(row => normalizeCertificateRow(row as Record<string, unknown>));
+    } catch (error) {
+      console.error("Portfolio database unavailable; using bundled certificates:", error);
+    }
+  }
+  return (certificateSeed as Certificate[])
+    .filter(c => c.published !== false)
+    .sort((a, b) => (a.order ?? 100) - (b.order ?? 100));
+}
+
 export async function getProfile(): Promise<Profile> {
   let profile: Profile = defaultProfile;
   const db = getDatabase();
@@ -44,8 +61,8 @@ export async function getProfile(): Promise<Profile> {
     try {
       const rows = await db`select data from portfolio.site_profile where id = 'site' limit 1`;
       profile = rows[0] ? rows[0].data as Profile : defaultProfile;
-    } catch {
-      console.error("Portfolio database unavailable; using bundled profile.");
+    } catch (error) {
+      console.error("Portfolio database unavailable; using bundled profile:", error);
     }
   } else if (client) {
     const published = await client.fetch<Profile | null>(`*[_type == "siteProfile" && !(_id in path("drafts.**"))][0]{

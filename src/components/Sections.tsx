@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { ArrowDown, ArrowRight, ArrowUp, ArrowUpRight, Mail, MessageCircle, Music2, Send } from "lucide-react";
+import { ArrowDown, ArrowRight, ArrowUp, ArrowUpRight, MessageCircle, Music2, Send } from "lucide-react";
 import type { Profile, Project } from "@/lib/types";
 import { collections } from "@/lib/collections";
 import { localizeProfile, useLang } from "@/lib/i18n";
@@ -197,7 +197,7 @@ export function Contact({ profile }: { profile: Profile }) {
 
   useEffect(() => () => window.clearTimeout(timer.current), []);
 
-  const mailto = "mailto:" + email + "?subject=" + encodeURIComponent(t("contact.mailSubject")) + "&body=" + encodeURIComponent(t("contact.mailBody"));
+  const mailto = "https://mail.google.com/mail/?view=cm&fs=1&to=" + encodeURIComponent(email) + "&su=" + encodeURIComponent(t("contact.mailSubject")) + "&body=" + encodeURIComponent(t("contact.mailBody"));
 
   function openMail() {
     setLaunched(true);
@@ -229,11 +229,10 @@ export function Contact({ profile }: { profile: Profile }) {
             </Reveal>
             <Reveal variant="up" delay={0.18}>
               <div className="contact-actions">
-                <a className={"button primary mail-btn" + (launched ? " is-launching" : "")} href={mailto} onClick={openMail}>
+                <a className={"button primary mail-btn" + (launched ? " is-launching" : "")} href={mailto} target="_blank" rel="noopener noreferrer" onClick={openMail}>
                   {t("contact.emailMe")} <Send size={17}/>
                 </a>
               </div>
-              <p className="contact-email-line"><Mail size={15}/> {email}</p>
             </Reveal>
             <Reveal variant="up" delay={0.24}>
               <div className="contact-doodle" aria-hidden="true">

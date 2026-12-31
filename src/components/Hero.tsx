@@ -2,7 +2,7 @@
 import { useRef, useState } from "react";
 import Image from "next/image";
 import { motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion";
-import { ArrowDown, ArrowUpRight, Sparkles } from "lucide-react";
+import { ArrowDown, Sparkles } from "lucide-react";
 import type { Profile } from "@/lib/types";
 import { localizeProfile, useLang, type TKey } from "@/lib/i18n";
 import { Flower, Sparkle, Squiggle } from "./Decor";
@@ -147,9 +147,6 @@ export function Hero({ profile, stats }: { profile: Profile; stats?: { works: nu
         <a className="hero-scroll" href="#about">
           <span className="hero-scroll-icon"><ArrowDown size={16}/></span>
           {t("hero.scroll")}
-        </a>
-        <a className="hero-mail" href={`mailto:${copy.socials.email}`}>
-          {copy.socials.email} <ArrowUpRight size={16}/>
         </a>
       </div>
     </section>

@@ -3450,3 +3450,7 @@ dialog.cert-dialog[open] {
 }
 dialog.cert-dialog[open] .cert-dialog-inner { max-height: 92dvh; }
 dialog.cert-dialog[open] .cert-dialog-figure img { max-height: 58dvh; }
+
+/* full-bleed: hide the page scroll indicator so the layout spans the whole window */
+html, body { scrollbar-width: none; -ms-overflow-style: none; }
+html::-webkit-scrollbar, body::-webkit-scrollbar { width: 0; height: 0; display: none; }

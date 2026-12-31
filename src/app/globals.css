@@ -3434,3 +3434,19 @@ dialog.cert-dialog::backdrop { background: rgba(36, 26, 58, .74); backdrop-filte
 .seam-band { left: -2%; width: 104%; transform: translateY(-50%) rotate(-1.3deg); }
 .seam-band.seam-flip { left: -2%; width: 104%; transform: translateY(-50%) rotate(1.3deg); }
 .contact-email-line, .hero-mail { display: none !important; }
+
+/* certificate lightbox: Tailwind preflight zeroes dialog margin, which pinned it top-left.
+   Center it in the viewport and keep it comfortably inside with a tidy fit. */
+dialog.cert-dialog[open] {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(92vw, 900px);
+  max-width: min(92vw, 900px);
+  height: fit-content;
+  max-height: 92dvh;
+  padding: 0;
+  overflow: visible;
+}
+dialog.cert-dialog[open] .cert-dialog-inner { max-height: 92dvh; }
+dialog.cert-dialog[open] .cert-dialog-figure img { max-height: 58dvh; }

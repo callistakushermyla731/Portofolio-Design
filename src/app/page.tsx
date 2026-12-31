@@ -1,7 +1,8 @@
 import { Navigation } from "@/components/Navigation";
 import { Hero } from "@/components/Hero";
-import { Gallery } from "@/components/Gallery";
-import { About, Journey, Toolkit, Contact, Marquee, Footer } from "@/components/Sections";
+import { WorksPreview } from "@/components/WorksPreview";
+import { CertificatesPreview } from "@/components/CertificatesPreview";
+import { About, Journey, Contact, Footer } from "@/components/Sections";
 import { getCertificates, getProfile, getProjects } from "@/lib/content";
 
 export const dynamic = "force-dynamic";
@@ -19,11 +20,10 @@ export default async function Home() {
       <Navigation/>
       <main id="main">
         <Hero profile={profile} stats={stats}/>
-        <Marquee/>
-        <About profile={profile} certCount={certificates.length}/>
+        <About profile={profile} worksCount={published.length}/>
         <Journey profile={profile} projects={published}/>
-        <Gallery projects={published}/>
-        <Toolkit profile={profile}/>
+        <WorksPreview projects={published}/>
+        <CertificatesPreview certificates={certificates}/>
         <Contact profile={profile}/>
       </main>
       <Footer profile={profile}/>

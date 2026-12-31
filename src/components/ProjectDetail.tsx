@@ -1,64 +1,51 @@
 "use client";
-import { useRef } from "react";
 import Link from "next/link";
-import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Sparkles } from "lucide-react";
 import type { Media, Project } from "@/lib/types";
 import { categoryTone } from "@/lib/theme";
+import { useLang, type TKey } from "@/lib/i18n";
 import { Sparkle, Squiggle } from "./Decor";
 import { Reveal } from "./Reveal";
 
-function ParallaxMedia({ media, title, index, featured = false }: { media: Media; title: string; index: number; featured?: boolean }) {
-  const ref = useRef<HTMLElement>(null);
-  const reduce = useReducedMotion();
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
-  const shift = featured ? 48 : 26;
-  const y = useTransform(scrollYProgress, [0, 1], [reduce ? 0 : -shift, reduce ? 0 : shift]);
-
+function MediaFigure({ media, title, index, featured = false }: { media: Media; title: string; index: number; featured?: boolean }) {
   return (
-    <motion.figure
-      ref={ref}
-      className={"detail-figure" + (featured ? " detail-figure-hero" : " detail-figure-side") + (index % 2 ? " detail-figure-flip" : "")}
-      initial={reduce ? false : { opacity: 0, y: 40, scale: 0.97 }}
-      whileInView={{ opacity: 1, y: 0, scale: 1 }}
-      viewport={{ once: true, amount: 0.12 }}
-      transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-    >
+    <figure className={"detail-figure" + (featured ? " detail-figure-hero" : " detail-figure-side")}>
       <span className="tape detail-tape" aria-hidden="true"/>
       <div className="detail-media-clip">
         {media.kind === "video" ? (
-          <motion.video style={{ y, scale: 1.1 }} controls playsInline preload="metadata" poster={media.poster} src={media.src} aria-label={media.alt || title}/>
+          <video controls playsInline preload="metadata" poster={media.poster} src={media.src} aria-label={media.alt || title}/>
         ) : (
-          <motion.img style={{ y, scale: 1.1 }} src={media.src} alt={media.alt || title} loading={index === 0 ? "eager" : "lazy"} decoding="async"/>
+          <img src={media.src} alt={media.alt || title} loading={index === 0 ? "eager" : "lazy"} decoding="async"/>
         )}
       </div>
       {media.alt && (
         <figcaption><Sparkle/>{media.alt}</figcaption>
       )}
-    </motion.figure>
+    </figure>
   );
 }
 
 function NavCard({ project, direction }: { project: Project | null; direction: "prev" | "next" }) {
+  const { t } = useLang();
   if (!project) {
     return (
-      <Link href="/#works" className="detail-nav-card detail-nav-empty">
-        <span className="detail-nav-label">{direction === "prev" ? "Start of the shelf" : "End of the shelf"}</span>
-        <strong>Back to all works</strong>
+      <Link href="/works" className="detail-nav-card detail-nav-empty">
+        <span className="detail-nav-label">{direction === "prev" ? t("detail.startShelf") : t("detail.endShelf")}</span>
+        <strong>{t("detail.backAll")}</strong>
         <span className="detail-nav-arrow"><ArrowUpRight size={20}/></span>
       </Link>
     );
   }
   const media = project.media[0];
   return (
-    <Link href={`/projects/${project.slug}`} className={"detail-nav-card detail-nav-" + direction}>
+    <Link href={`/works/${project.slug}`} className={"detail-nav-card detail-nav-" + direction}>
       <span className="detail-nav-thumb" aria-hidden="true">
         {media && (media.kind === "video"
           ? <video src={media.src} muted loop playsInline preload="metadata"/>
           : <img src={media.src} alt="" loading="lazy"/>)}
       </span>
       <span className="detail-nav-text">
-        <span className="detail-nav-label">{direction === "prev" ? "Previous project" : "Next project"}</span>
+        <span className="detail-nav-label">{direction === "prev" ? t("detail.prev") : t("detail.next")}</span>
         <strong>{project.title}</strong>
         <span className="detail-nav-cat">{project.category}</span>
       </span>
@@ -68,16 +55,19 @@ function NavCard({ project, direction }: { project: Project | null; direction: "
 }
 
 export function ProjectDetail({ project, prev, next }: { project: Project; prev: Project | null; next: Project | null }) {
-  const reduce = useReducedMotion();
+  const { t } = useLang();
   const tone = categoryTone(project.category);
   const [hero, ...rest] = project.media;
-  const meta = [
-    ["Source", project.source],
-    ["Organization", project.organization],
-    ["Year", project.year],
-    ["Role", project.role],
-    ["Tools", project.tools?.join(", ")],
-  ].filter((entry): entry is [string, string] => Boolean(entry[1]));
+  const metaRows: [TKey, string | undefined][] = [
+    ["detail.source", project.source],
+    ["detail.org", project.organization],
+    ["detail.year", project.year],
+    ["detail.role", project.role],
+    ["detail.tools", project.tools?.join(", ")],
+  ];
+  const meta = metaRows
+    .filter((row): row is [TKey, string] => Boolean(row[1]))
+    .map(([key, value]) => [t(key), value] as [string, string]);
   const description = project.description || project.objective || "";
 
   return (
@@ -85,39 +75,41 @@ export function ProjectDetail({ project, prev, next }: { project: Project; prev:
       <div className="detail-pattern" aria-hidden="true"/>
       <span className="detail-ghost" aria-hidden="true">{project.category.split(" ")[0]}</span>
       <div className="detail-inner">
-        <Link className="back-link" href="/#works"><ArrowLeft size={18}/> Back to works</Link>
+        <Link className="back-link" href="/works"><ArrowLeft size={18}/> {t("detail.back")}</Link>
 
         <header className="detail-head">
-          <motion.div className="detail-head-top" initial={reduce ? false : { opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>
+          <div className="detail-head-top">
             <span className="detail-cat-pill">{project.category}</span>
-            {project.featured && <span className="detail-feat"><Sparkles size={14}/> featured pick</span>}
-          </motion.div>
-          <motion.h1 initial={reduce ? false : { opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.65, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}>
-            {project.title}
-          </motion.h1>
-          <motion.div className="detail-underline" initial={reduce ? false : { scaleX: 0 }} animate={{ scaleX: 1 }} transition={{ duration: 0.6, delay: 0.28, ease: [0.22, 1, 0.36, 1] }} aria-hidden="true">
+            {project.featured && <span className="detail-feat"><Sparkles size={14}/> {t("detail.featured")}</span>}
+          </div>
+          <h1>{project.title}</h1>
+          <div className="detail-underline" aria-hidden="true">
             <Squiggle/>
-          </motion.div>
+          </div>
           {meta.length > 0 && (
-            <motion.dl className="detail-meta" initial={reduce ? false : { opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.2 }}>
+            <dl className="detail-meta">
               {meta.map(([label, value]) => (
                 <div key={label}><dt>{label}</dt><dd>{value}</dd></div>
               ))}
-            </motion.dl>
+            </dl>
           )}
         </header>
 
         {hero && (
           <section className="detail-hero">
-            <ParallaxMedia media={hero} title={project.title} index={0} featured/>
-            <span className="detail-sticker" aria-hidden="true">✦ made with care</span>
+            <Reveal variant="up">
+              <MediaFigure media={hero} title={project.title} index={0} featured/>
+            </Reveal>
+            <span className="detail-sticker" aria-hidden="true">{t("detail.madeWithCare")}</span>
           </section>
         )}
 
         {rest.length > 0 && (
-          <section className="detail-gallery" aria-label="More visuals">
+          <section className="detail-gallery" aria-label={t("detail.moreAria")}>
             {rest.map((media, index) => (
-              <ParallaxMedia key={media.src + index} media={media} title={project.title} index={index + 1}/>
+              <Reveal key={media.src + index} variant="up" delay={Math.min(index, 2) * 0.06}>
+                <MediaFigure media={media} title={project.title} index={index + 1}/>
+              </Reveal>
             ))}
           </section>
         )}
@@ -125,15 +117,15 @@ export function ProjectDetail({ project, prev, next }: { project: Project; prev:
         {description && (
           <section className="detail-description">
             <Reveal variant="left">
-              <p className="section-tag">✦ THE STORY</p>
-              <h2>Design<br/>Description<span className="heading-dot">.</span></h2>
+              <p className="section-tag">✦ {t("detail.story")}</p>
+              <h2>{t("detail.title1")}<br/>{t("detail.title2")}<span className="heading-dot">.</span></h2>
               {project.tools && project.tools.length > 0 && (
                 <div className="detail-tools">
                   {project.tools.map(tool => <span key={tool}>{tool}</span>)}
                 </div>
               )}
             </Reveal>
-            <Reveal variant="right" delay={0.1}>
+            <Reveal variant="right" delay={0.08}>
               <div className="detail-desc-card">
                 <span className="detail-desc-quote" aria-hidden="true"><Sparkle/></span>
                 <p>{description}</p>
@@ -144,7 +136,7 @@ export function ProjectDetail({ project, prev, next }: { project: Project; prev:
           </section>
         )}
 
-        <section className="detail-nav" aria-label="Project navigation">
+        <section className="detail-nav" aria-label={t("detail.navAria")}>
           <NavCard project={prev} direction="prev"/>
           <NavCard project={next} direction="next"/>
         </section>

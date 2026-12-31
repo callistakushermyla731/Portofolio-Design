@@ -3,6 +3,8 @@ import { ADMIN_COOKIE, adminConfigured, checkPassword, createSessionToken, sessi
 
 export const runtime = "nodejs";
 
+const MAX_ATTEMPTS = 5;
+const WINDOW_MS = 10 * 60 * 1000;
 type Attempt = { count: number; resetAt: number };
 const attempts = new Map<string, Attempt>();
 
@@ -16,8 +18,12 @@ export async function POST(request: NextRequest) {
   }
   const key = clientKey(request);
   const now = Date.now();
+  if (attempts.size > 5000) {
+    for (const [entryKey, entry] of attempts) if (entry.resetAt <= now) attempts.delete(entryKey);
+    if (attempts.size > 5000) attempts.clear();
+  }
   const current = attempts.get(key);
-  if (current && current.resetAt > now && current.count >= 8) {
+  if (current && current.resetAt > now && current.count >= MAX_ATTEMPTS) {
     return NextResponse.json({ error: "Terlalu banyak percobaan. Coba lagi beberapa menit lagi." }, { status: 429 });
   }
 
@@ -29,9 +35,9 @@ export async function POST(request: NextRequest) {
   }
 
   if (!checkPassword(password)) {
-    const next = current && current.resetAt > now ? { count: current.count + 1, resetAt: current.resetAt } : { count: 1, resetAt: now + 10 * 60 * 1000 };
+    const next = current && current.resetAt > now ? { count: current.count + 1, resetAt: current.resetAt } : { count: 1, resetAt: now + WINDOW_MS };
     attempts.set(key, next);
-    return NextResponse.json({ error: "Password salah. Periksa huruf besar, kecil, dan simbolnya." }, { status: 401 });
+    return NextResponse.json({ error: "Password salah. Periksa kembali password kamu." }, { status: 401 });
   }
 
   attempts.delete(key);

@@ -8,7 +8,6 @@
     "start": "next start",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
-    "seed": "node scripts/seed-sanity.mjs",
     "seed:supabase": "node scripts/seed-supabase.mjs"
   },
   "keywords": [],
@@ -18,17 +17,13 @@
     "@fontsource/caveat": "^6.0.1",
     "@fontsource/dm-sans": "^6.0.1",
     "@fontsource/fredoka": "^6.0.0",
-    "@sanity/client": "^8.18.0",
     "@tailwindcss/postcss": "^4.3.5",
     "framer-motion": "^15.0.3",
     "lucide-react": "^1.97.0",
     "next": "^16.5.3",
-    "next-sanity": "^13.6.1",
     "postgres": "^4.4.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "sanity": "^7.1.0",
-    "styled-components": "^6.7.0",
     "tailwindcss": "^4.3.5"
   },
   "devDependencies": {

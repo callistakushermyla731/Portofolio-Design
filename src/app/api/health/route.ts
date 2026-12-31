@@ -1,4 +1,3 @@
-import { adminConfigured } from "@/lib/auth";
 import { getDatabase } from "@/lib/database";
 
 export const runtime = "nodejs";
@@ -7,7 +6,7 @@ export const dynamic = "force-dynamic";
 export async function GET() {
   const db = getDatabase();
   if (!db) {
-    return Response.json({ ok: false, database: "not_configured", adminConfigured: adminConfigured(), timestamp: new Date().toISOString() });
+    return Response.json({ ok: false, database: "not_configured", timestamp: new Date().toISOString() }, { headers: { "Cache-Control": "no-store" } });
   }
   try {
     const [projects] = await db`select count(*)::int as count from portfolio.projects`;
@@ -21,11 +20,10 @@ export async function GET() {
       publishedProjects: Number(published?.count || 0),
       certificates: Number(certificates?.count || 0),
       media: Number(media?.count || 0),
-      adminConfigured: adminConfigured(),
       timestamp: new Date().toISOString(),
-    });
+    }, { headers: { "Cache-Control": "no-store" } });
   } catch (error) {
     console.error("Health check error", error);
-    return Response.json({ ok: false, database: "unavailable", adminConfigured: adminConfigured(), timestamp: new Date().toISOString() });
+    return Response.json({ ok: false, database: "unavailable", timestamp: new Date().toISOString() }, { headers: { "Cache-Control": "no-store" } });
   }
 }

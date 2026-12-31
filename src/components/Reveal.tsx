@@ -1,18 +1,9 @@
 "use client";
-import { motion, useReducedMotion, type Variants } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
 
-type RevealVariant = "up" | "left" | "right" | "zoom" | "tilt" | "drop";
+type RevealVariant = "up" | "left" | "right" | "zoom";
 
-const build: Record<RevealVariant, Variants> = {
-  up: { hidden: { opacity: 0, y: 28 }, show: { opacity: 1, y: 0 } },
-  left: { hidden: { opacity: 0, x: -36, rotate: -1.5 }, show: { opacity: 1, x: 0, rotate: 0 } },
-  right: { hidden: { opacity: 0, x: 36, rotate: 1.5 }, show: { opacity: 1, x: 0, rotate: 0 } },
-  zoom: { hidden: { opacity: 0, scale: 0.9 }, show: { opacity: 1, scale: 1 } },
-  tilt: { hidden: { opacity: 0, y: 34, rotate: 2.5 }, show: { opacity: 1, y: 0, rotate: 0 } },
-  drop: { hidden: { opacity: 0, y: -22, scale: 0.97 }, show: { opacity: 1, y: 0, scale: 1 } },
-};
-
-export function Reveal({ children, variant = "up", delay = 0, duration = 0.62, className, amount = 0.16 }: {
+export function Reveal({ children, variant = "up", delay = 0, duration = 0.55, className, amount = 0.12 }: {
   children: React.ReactNode;
   variant?: RevealVariant;
   delay?: number;
@@ -20,17 +11,33 @@ export function Reveal({ children, variant = "up", delay = 0, duration = 0.62, c
   className?: string;
   amount?: number;
 }) {
-  const reduce = useReducedMotion();
+  const ref = useRef<HTMLDivElement>(null);
+  const [shown, setShown] = useState(false);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setShown(true);
+      return;
+    }
+    const observer = new IntersectionObserver(entries => {
+      if (entries[0]?.isIntersecting) {
+        setShown(true);
+        observer.disconnect();
+      }
+    }, { threshold: amount, rootMargin: "0px 0px -4% 0px" });
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [amount]);
+
   return (
-    <motion.div
-      className={className}
-      variants={build[variant]}
-      initial={reduce ? false : "hidden"}
-      whileInView="show"
-      viewport={{ once: true, amount }}
-      transition={{ duration, delay, ease: [0.22, 1, 0.36, 1] }}
+    <div
+      ref={ref}
+      className={`reveal reveal-${variant}${shown ? " is-in" : ""}${className ? " " + className : ""}`}
+      style={{ transitionDelay: `${delay}s`, transitionDuration: `${duration}s` }}
     >
       {children}
-    </motion.div>
+    </div>
   );
 }

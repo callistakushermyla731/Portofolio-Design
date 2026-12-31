@@ -1,49 +1,18 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
-import {
-  ArrowDown, ArrowRight, ArrowUp, ArrowUpRight, Check, Clapperboard, Copy,
-  Lightbulb, Mail, MessageCircle, Music2, Palette, PenTool, Rocket, Send, Sparkles,
-} from "lucide-react";
+import { ArrowDown, ArrowRight, ArrowUp, ArrowUpRight, Check, Copy, Mail, MessageCircle, Music2, Send } from "lucide-react";
 import type { Profile, Project } from "@/lib/types";
 import { collections } from "@/lib/collections";
+import { localizeProfile, useLang } from "@/lib/i18n";
 import { notify } from "./ToastHost";
 import { BrandMark, Butterfly, DoodleArrow, Flower, Sparkle, Squiggle } from "./Decor";
 import { Reveal } from "./Reveal";
 import { TiltCard } from "./TiltCard";
 
-const marqueeWords = ["DESIGN", "CREATE", "EXPLORE", "INSPIRE", "REPEAT"];
-
-export function Marquee() {
-  return (
-    <div className="marquee-wrap" aria-hidden="true">
-      <div className="marquee-band">
-        <div className="marquee-track">
-          {[0, 1].map(group => (
-            <div className="marquee-group" key={group}>
-              {[0, 1, 2, 3].map(cycle => (
-                <span className="marquee-chunk" key={cycle}>
-                  {marqueeWords.map(word => (
-                    <span className="marquee-item" key={word}>{word}<Sparkle className="marquee-star"/></span>
-                  ))}
-                </span>
-              ))}
-            </div>
-          ))}
-        </div>
-      </div>
-    </div>
-  );
-}
-
-export function About({ profile, certCount = 0 }: { profile: Profile; certCount?: number }) {
-  const photoRef = useRef<HTMLDivElement>(null);
-  const reduce = useReducedMotion();
-  const { scrollYProgress } = useScroll({ target: photoRef, offset: ["start end", "end start"] });
-  const photoY = useTransform(scrollYProgress, [0, 1], [reduce ? 0 : 34, reduce ? 0 : -34]);
-  const flowerRotate = useTransform(scrollYProgress, [0, 1], [reduce ? 0 : -18, reduce ? 0 : 22]);
-
+export function About({ profile, worksCount = 0 }: { profile: Profile; worksCount?: number }) {
+  const { t, lang } = useLang();
+  const copy = localizeProfile(profile, lang);
   return (
     <section id="about" className="about section-pad">
       <div className="about-stripe" aria-hidden="true"/>
@@ -51,47 +20,47 @@ export function About({ profile, certCount = 0 }: { profile: Profile; certCount?
       <span className="about-ghost" aria-hidden="true">ME</span>
       <div className="about-layout">
         <Reveal variant="left" className="about-visual">
-          <motion.div className="about-picture" ref={photoRef} style={{ y: photoY }}>
+          <div className="about-picture">
             <span className="tape tape-about" aria-hidden="true"/>
             <div className="about-photo">
-              <img src={profile.photo} alt={`${profile.name} sedang berkarya`} loading="lazy"/>
+              <img src={copy.photo} alt={t("about.photoAlt")} loading="lazy"/>
             </div>
-            <motion.div className="about-flower" style={{ rotate: flowerRotate }} aria-hidden="true"><Flower/></motion.div>
-            <span className="about-photo-tag">that&apos;s me!</span>
-            <span className="about-sticker" aria-hidden="true">✦ colorful mind</span>
-          </motion.div>
+            <div className="about-flower" aria-hidden="true"><Flower/></div>
+            <span className="about-photo-tag">{t("about.photoTag")}</span>
+            <span className="about-sticker" aria-hidden="true">{t("about.sticker")}</span>
+          </div>
         </Reveal>
 
         <div className="about-content">
           <Reveal variant="up">
-            <p className="section-tag">✦ PERSONAL SCRAPBOOK</p>
-            <h2 className="section-title">About Me<span className="heading-dot">.</span></h2>
+            <p className="section-tag">✦ {t("about.tag")}</p>
+            <h2 className="section-title">{t("about.title")}<span className="heading-dot">.</span></h2>
           </Reveal>
           <Reveal variant="up" delay={0.08}>
-            <p className="section-copy">{profile.about}</p>
+            <p className="section-copy">{copy.about}</p>
           </Reveal>
           <Reveal variant="up" delay={0.14}>
             <div className="sticky-note">
               <span className="sticky-pin" aria-hidden="true"/>
-              <p>&ldquo;Design is the bridge between a wild idea and a feeling people remember.&rdquo;</p>
-              <span className="sticky-sign">— Callista</span>
+              <p>&ldquo;{t("about.quote")}&rdquo;</p>
+              <span className="sticky-sign">{t("about.quoteSign")}</span>
             </div>
           </Reveal>
           <Reveal variant="up" delay={0.2}>
-            <div className="interest-tags" aria-label="Interests">
-              {profile.interests.map((interest, index) => (
+            <div className="interest-tags" aria-label={t("about.interestsAria")}>
+              {copy.interests.map((interest, index) => (
                 <span key={interest} className={"interest-tag tag-tint-" + (index % 4)}><Sparkle/>{interest}</span>
               ))}
             </div>
           </Reveal>
           <Reveal variant="up" delay={0.26}>
             <div className="about-cta">
-              <Link className="button primary" href="/certificates">
-                View Certificates
-                {certCount > 0 && <span className="button-count">{certCount}</span>}
+              <Link className="button primary" href="/works">
+                {t("about.ctaWorks")}
+                {worksCount > 0 && <span className="button-count">{worksCount}</span>}
                 <ArrowUpRight size={18}/>
               </Link>
-              <a className="text-link" href="#journey">follow my journey <ArrowDown size={16}/></a>
+              <a className="text-link" href="#journey">{t("about.ctaJourney")} <ArrowDown size={16}/></a>
             </div>
           </Reveal>
         </div>
@@ -101,6 +70,7 @@ export function About({ profile, certCount = 0 }: { profile: Profile; certCount?
 }
 
 export function Journey({ profile, projects }: { profile: Profile; projects: Project[] }) {
+  const { t } = useLang();
   const totalDocs = profile.experiences.reduce((sum, item) => sum + (item.documentation?.length || 0), 0);
 
   return (
@@ -109,15 +79,15 @@ export function Journey({ profile, projects }: { profile: Profile; projects: Pro
       <span className="journey-route" aria-hidden="true"/>
       <div className="journey-heading-row">
         <Reveal variant="left">
-          <p className="section-tag">✦ WHERE I&apos;VE BEEN</p>
-          <h2 className="section-title">Journey<span className="heading-dot">.</span></h2>
+          <p className="section-tag">✦ {t("journey.tag")}</p>
+          <h2 className="section-title">{t("journey.title")}<span className="heading-dot">.</span></h2>
         </Reveal>
         <Reveal variant="right" delay={0.12}>
           <div className="journey-summary">
-            <span className="hand-note">every chapter taught me something new</span>
+            <span className="hand-note">{t("journey.note")}</span>
             <div className="journey-counts">
-              <span><strong>{profile.experiences.length}</strong> chapters</span>
-              <span><strong>{totalDocs}</strong> moments documented</span>
+              <span><strong>{profile.experiences.length}</strong>{t("journey.chapters", { n: "" })}</span>
+              <span><strong>{totalDocs}</strong>{t("journey.moments", { n: "" })}</span>
             </div>
           </div>
         </Reveal>
@@ -128,12 +98,12 @@ export function Journey({ profile, projects }: { profile: Profile; projects: Pro
           const collection = collections.find(item => item.match({ organization: experience.name }));
           const linked = projects.filter(project => experience.projectSlugs.includes(project.slug));
           const shots = [
-            ...(experience.documentation || []).map((src, docIndex) => ({ src, alt: `Dokumentasi ${experience.name} ${docIndex + 1}` })),
-            ...linked.filter(project => project.media[0]).map(project => ({ src: project.media[0].src, alt: `Karya ${project.title}` })),
+            ...(experience.documentation || []).map((src, docIndex) => ({ src, alt: `${experience.name} ${docIndex + 1}` })),
+            ...linked.filter(project => project.media[0]).map(project => ({ src: project.media[0].src, alt: project.title })),
           ].slice(0, 3);
           return (
-            <Reveal key={experience.name} variant="tilt" delay={index * 0.08}>
-              <TiltCard className="journey-tilt" max={5}>
+            <Reveal key={experience.name} variant="up" delay={Math.min(index, 3) * 0.07} className="journey-cell">
+              <TiltCard className="journey-tilt">
                 <article className={"journey-card accent-" + (index % 4)}>
                   <header className="journey-card-head">
                     <span className="journey-index">{String(index + 1).padStart(2, "0")}</span>
@@ -152,97 +122,19 @@ export function Journey({ profile, projects }: { profile: Profile; projects: Pro
                     </div>
                   )}
                   {collection ? (
-                    <Link className="journey-link" href={`/?collection=${collection.id}#works`}>
-                      Explore the collection <ArrowRight size={17}/>
+                    <Link className="journey-link" href={`/works?collection=${collection.id}#works-archive`}>
+                      {t("journey.explore")} <ArrowRight size={17}/>
                     </Link>
                   ) : (
-                    <a className="journey-link" href="#works">See related works <ArrowRight size={17}/></a>
+                    <Link className="journey-link" href="/works">
+                      {t("journey.related")} <ArrowRight size={17}/>
+                    </Link>
                   )}
                 </article>
               </TiltCard>
             </Reveal>
           );
         })}
-      </div>
-    </section>
-  );
-}
-
-const processSteps = [
-  { icon: Lightbulb, title: "Explore", copy: "Dig into the brief, audience, and the feeling the visual should leave behind." },
-  { icon: PenTool, title: "Shape", copy: "Sketch directions, pick type and color, then design with playful intention." },
-  { icon: Rocket, title: "Deliver", copy: "Polish the details, export cleanly, and share ready-to-publish visuals." },
-];
-
-export function Toolkit({ profile }: { profile: Profile }) {
-  return (
-    <section id="toolkit" className="toolkit section-pad">
-      <span className="toolkit-ghost" aria-hidden="true">TOOLS</span>
-      <div className="toolkit-dots" aria-hidden="true"/>
-      <div className="toolkit-heading-row">
-        <Reveal variant="up">
-          <p className="section-tag">✦ MY CREATIVE KIT</p>
-          <h2 className="section-title">Toolkit<span className="heading-dot">.</span></h2>
-        </Reveal>
-        <Reveal variant="right" delay={0.1}>
-          <p className="section-copy toolkit-copy">The tools change, the curiosity stays. Here is what I reach for when an idea needs to become something real.</p>
-        </Reveal>
-      </div>
-
-      <div className="tools-showcase">
-        {profile.tools.map((tool, index) => {
-          const ToolIcon = index % 2 === 0 ? Palette : Clapperboard;
-          return (
-            <Reveal key={tool} variant="zoom" delay={index * 0.1}>
-              <TiltCard className="tool-tilt" max={7}>
-                <div className={"tool-card tool-tint-" + (index % 3)}>
-                  <span className="tool-number">{String(index + 1).padStart(2, "0")}</span>
-                  <span className="tool-icon"><ToolIcon size={34} strokeWidth={1.8}/></span>
-                  <div className="tool-info">
-                    <h3>{tool}</h3>
-                    <p>{index % 2 === 0 ? "Layouts, illustration & visual systems" : "Motion, rhythm & story-driven edits"}</p>
-                  </div>
-                  <span className="tool-orbit" aria-hidden="true"/>
-                </div>
-              </TiltCard>
-            </Reveal>
-          );
-        })}
-        <Reveal variant="tilt" delay={0.2} className="toolkit-note-wrap">
-          <div className="toolkit-note">
-            <Sparkles size={22}/>
-            <p>Always learning a new trick to make ideas move better.</p>
-            <span className="hand-note">— still collecting skills</span>
-          </div>
-        </Reveal>
-      </div>
-
-      <Reveal variant="up">
-        <h3 className="toolkit-subtitle"><span>✦</span> What I bring to the table</h3>
-      </Reveal>
-      <div className="skill-grid">
-        {profile.skills.map((skill, index) => (
-          <Reveal key={skill} variant="zoom" delay={index * 0.045} className="skill-cell">
-            <motion.div className={"skill-chip skill-tint-" + (index % 4)} whileHover={{ rotate: index % 2 ? 1.2 : -1.2, scale: 1.03 }} whileTap={{ scale: 0.96 }}>
-              <span className="skill-dot"/>{skill}
-            </motion.div>
-          </Reveal>
-        ))}
-      </div>
-
-      <div className="process-strip">
-        {processSteps.map((step, index) => (
-          <Reveal key={step.title} variant="up" delay={index * 0.09}>
-            <div className="process-card">
-              <span className="process-icon"><step.icon size={22}/></span>
-              <div>
-                <span className="process-step">step {String(index + 1).padStart(2, "0")}</span>
-                <h4>{step.title}</h4>
-                <p>{step.copy}</p>
-              </div>
-            </div>
-          </Reveal>
-        ))}
       </div>
     </section>
   );
@@ -278,6 +170,7 @@ function safeUrl(value: string) {
 }
 
 export function Contact({ profile }: { profile: Profile }) {
+  const { t } = useLang();
   const { email } = profile.socials;
   const [copied, setCopied] = useState(false);
   const timer = useRef<number | undefined>(undefined);
@@ -288,7 +181,7 @@ export function Contact({ profile }: { profile: Profile }) {
     try {
       await navigator.clipboard.writeText(email);
       setCopied(true);
-      notify("Email berhasil disalin ✦");
+      notify(t("contact.copiedToast"));
       window.clearTimeout(timer.current);
       timer.current = window.setTimeout(() => setCopied(false), 2000);
     } catch {
@@ -305,37 +198,37 @@ export function Contact({ profile }: { profile: Profile }) {
       <div className="contact-window">
         <div className="window-bar">
           <div className="window-dots" aria-hidden="true"><span/><span/><span/></div>
-          <span className="window-title">new_message.txt</span>
-          <span className="window-status"><span className="status-dot"/> open to chats</span>
+          <span className="window-title">{t("contact.windowTitle")}</span>
+          <span className="window-status"><span className="status-dot"/> {t("contact.status")}</span>
         </div>
         <div className="contact-body">
           <div className="contact-copy">
             <Reveal variant="up">
-              <p className="section-tag">✦ LET&apos;S COLLABORATE</p>
-              <h2 className="section-title">Let&apos;s make something<br/><span className="contact-title-accent">colorful</span> together!</h2>
+              <p className="section-tag">✦ {t("contact.tag")}</p>
+              <h2 className="section-title">{t("contact.title1")}<br/><span className="contact-title-accent">{t("contact.accent")}</span> {t("contact.title2")}</h2>
             </Reveal>
             <Reveal variant="up" delay={0.1}>
-              <p className="section-copy">Have a project, a collaboration, or a wild idea in mind? My inbox is always open — let&apos;s turn it into something people remember.</p>
+              <p className="section-copy">{t("contact.copy")}</p>
             </Reveal>
             <Reveal variant="up" delay={0.18}>
               <div className="contact-actions">
-                <a className="button primary" href={`mailto:${email}`}>Email me <Send size={17}/></a>
+                <a className="button primary" href={`mailto:${email}`}>{t("contact.emailMe")} <Send size={17}/></a>
                 <button type="button" className="button secondary copy-btn" onClick={copyEmail}>
-                  {copied ? <>Copied! <Check size={17}/></> : <>Copy email <Copy size={17}/></>}
+                  {copied ? <>{t("contact.copied")} <Check size={17}/></> : <>{t("contact.copyEmail")} <Copy size={17}/></>}
                 </button>
               </div>
               <p className="contact-email-line"><Mail size={15}/> {email}</p>
             </Reveal>
             <Reveal variant="up" delay={0.24}>
               <div className="contact-doodle" aria-hidden="true">
-                <Squiggle/><span className="hand-note">no brief? no problem — say hi anyway!</span>
+                <Squiggle/><span className="hand-note">{t("contact.doodle")}</span>
               </div>
             </Reveal>
           </div>
           <Reveal variant="right" delay={0.14}>
             <div className="contact-card">
               <span className="tape tape-contact" aria-hidden="true"/>
-              <p className="contact-card-title">Find me around the internet</p>
+              <p className="contact-card-title">{t("contact.findMe")}</p>
               <ul className="contact-socials">
                 {socialMeta.map(([key, label, Icon], index) => {
                   const url = safeUrl(profile.socials[key]);
@@ -361,42 +254,31 @@ export function Contact({ profile }: { profile: Profile }) {
 }
 
 export function Footer({ profile, detail = false }: { profile: Profile; detail?: boolean }) {
+  const { t } = useLang();
   const year = new Date().getFullYear();
   const link = (id: string) => (detail ? `/#${id}` : `#${id}`);
   return (
     <footer className="site-footer">
-      <div className="footer-marquee" aria-hidden="true">
-        <div className="footer-marquee-track">
-          {[0, 1].map(group => (
-            <div className="footer-marquee-group" key={group}>
-              {[0, 1, 2].map(item => (
-                <span key={item}>LET&apos;S MAKE IT COLORFUL <Sparkle/></span>
-              ))}
-            </div>
-          ))}
-        </div>
-      </div>
       <div className="footer-inner">
         <div className="footer-top">
-          <div>
-            <p className="footer-hand">stay curious, stay colorful</p>
-            <a className="footer-big" href={link("contact")}>Let&apos;s make something together <span className="footer-arrow"><ArrowUpRight/></span></a>
+          <div className="footer-lead">
+            <p className="footer-hand">{t("footer.hand")}</p>
+            <a className="footer-big" href={link("contact")}>{t("footer.big")} <span className="footer-arrow"><ArrowUpRight/></span></a>
           </div>
-          <a className="to-top" href={detail ? "/#home" : "#home"} aria-label="Back to top"><ArrowUp size={22}/></a>
+          <a className="to-top" href={detail ? "/#home" : "#home"} aria-label={t("footer.toTop")}><ArrowUp size={22}/></a>
         </div>
         <div className="footer-bottom">
           <a className="footer-brand" href={detail ? "/" : "#home"}>
             <BrandMark/>
             <span>Callista&apos;s Archive World</span>
           </a>
-          <nav className="footer-links" aria-label="Footer">
-            <a href={link("about")}>About</a>
-            <a href={link("journey")}>Journey</a>
-            <a href={link("works")}>Works</a>
-            <a href={link("toolkit")}>Toolkit</a>
-            <Link href="/certificates">Certificates</Link>
+          <nav className="footer-links" aria-label={t("footer.navAria")}>
+            <a href={link("about")}>{t("nav.about")}</a>
+            <a href={link("journey")}>{t("nav.journey")}</a>
+            <Link href="/works">{t("nav.works")}</Link>
+            <Link href="/certificates">{t("nav.certs")}</Link>
           </nav>
-          <p className="footer-copy">© {year} {profile.name}. Made with too many colors and a lot of heart.</p>
+          <p className="footer-copy">© {year} {profile.name}. {t("footer.copy")}</p>
         </div>
       </div>
     </footer>

@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     : { title: "Project not found" };
 }
 
-export default async function ProjectPage({ params }: Props) {
+export default async function WorkDetailPage({ params }: Props) {
   const { slug } = await params;
   const [projects, profile] = await Promise.all([getProjects(), getProfile()]);
   const published = projects.filter(item => item.published);

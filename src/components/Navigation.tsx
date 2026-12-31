@@ -2,74 +2,95 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { AnimatePresence, motion, useReducedMotion, useScroll, useSpring } from "framer-motion";
 import { ArrowUpRight, Menu, X } from "lucide-react";
-import { BrandMark, Sparkle } from "./Decor";
+import { BrandMark } from "./Decor";
+import { useLang, type TKey } from "@/lib/i18n";
 
-const links: [string, string][] = [
-  ["Home", "home"],
-  ["About", "about"],
-  ["Journey", "journey"],
-  ["Works", "works"],
-  ["Toolkit", "toolkit"],
+const sections: { id: string; key: TKey }[] = [
+  { id: "home", key: "nav.home" },
+  { id: "about", key: "nav.about" },
+  { id: "journey", key: "nav.journey" },
 ];
 
 function SecretButterfly() {
   const router = useRouter();
+  const { t } = useLang();
   const stamps = useRef<number[]>([]);
-  const [pulse, setPulse] = useState(0);
   const [unlocking, setUnlocking] = useState(false);
 
   function tap() {
     if (unlocking) return;
     const now = performance.now();
-    const recent = stamps.current.filter(t => now - t <= 1500);
+    const recent = stamps.current.filter(time => now - time <= 1500);
     recent.push(now);
     stamps.current = recent;
-    setPulse(p => p + 1);
     if (recent.length >= 5) {
       stamps.current = [];
       setUnlocking(true);
-      window.dispatchEvent(new CustomEvent("cw:toast", { detail: "Membuka ruang admin ✦" }));
-      window.setTimeout(() => router.push("/admin"), 420);
+      window.dispatchEvent(new CustomEvent("cw:toast", { detail: t("toast.adminOpen") }));
+      window.setTimeout(() => router.push("/admin"), 320);
     }
   }
 
   return (
     <button type="button" className={"butterfly-btn" + (unlocking ? " is-unlocking" : "")} onClick={tap} aria-label="Kupu-kupu Callista" title="Kupu-kupu Callista">
       <BrandMark/>
-      {pulse > 0 && <span key={pulse} className="bf-ring" aria-hidden="true"/>}
-      <span key={"pop-" + pulse} className="bf-pop" aria-hidden="true"><Sparkle/></span>
     </button>
   );
 }
 
+function LangToggle() {
+  const { lang, setLang, t } = useLang();
+  return (
+    <div className="lang-toggle" role="group" aria-label={t("nav.langLabel")}>
+      <button type="button" className={"lang-btn" + (lang === "id" ? " is-on" : "")} aria-pressed={lang === "id"} onClick={() => setLang("id")}>ID</button>
+      <button type="button" className={"lang-btn" + (lang === "en" ? " is-on" : "")} aria-pressed={lang === "en"} onClick={() => setLang("en")}>EN</button>
+    </div>
+  );
+}
+
 export function Navigation({ detail = false }: { detail?: boolean }) {
+  const { t } = useLang();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [active, setActive] = useState("home");
   const pathname = usePathname();
-  const reduce = useReducedMotion();
-  const { scrollYProgress } = useScroll();
-  const progress = useSpring(scrollYProgress, { stiffness: 140, damping: 28, restDelta: 0.001 });
+  const progressRef = useRef<HTMLSpanElement>(null);
+  const close = () => setOpen(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
-    onScroll();
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      const root = document.documentElement;
+      const max = root.scrollHeight - root.clientHeight;
+      const progress = max > 0 ? Math.min(1, root.scrollTop / max) : 0;
+      if (progressRef.current) progressRef.current.style.transform = `scaleX(${progress})`;
+      setScrolled(root.scrollTop > 24);
+    };
+    const onScroll = () => { if (!raf) raf = requestAnimationFrame(update); };
+    update();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      if (raf) cancelAnimationFrame(raf);
+    };
   }, []);
+
+  useEffect(() => { setOpen(false); }, [pathname]);
 
   useEffect(() => {
     if (detail) return;
-    const ids = [...links.map(([, id]) => id), "contact"];
-    const sections = ids.map(id => document.getElementById(id)).filter(Boolean) as HTMLElement[];
-    if (!sections.length) return;
+    const ids = [...sections.map(item => item.id), "works", "certificates", "contact"];
+    const nodes = ids.map(id => document.getElementById(id)).filter(Boolean) as HTMLElement[];
+    if (!nodes.length) return;
     const observer = new IntersectionObserver(entries => {
       const visible = entries.filter(entry => entry.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
       if (visible?.target?.id) setActive(visible.target.id);
     }, { rootMargin: "-32% 0px -52% 0px", threshold: [0.01, 0.2, 0.5] });
-    sections.forEach(section => observer.observe(section));
+    nodes.forEach(node => observer.observe(node));
     return () => observer.disconnect();
   }, [detail]);
 
@@ -80,10 +101,11 @@ export function Navigation({ detail = false }: { detail?: boolean }) {
     return () => window.removeEventListener("keydown", onKey);
   }, [open]);
 
+  const onWorks = pathname.startsWith("/works");
+  const onCerts = pathname.startsWith("/certificates");
+  const worksActive = onWorks || (!detail && active === "works");
+  const certsActive = onCerts || (!detail && active === "certificates");
   const homeHref = (id: string) => (detail ? "/#" + id : "#" + id);
-  const anchor = (id: string) => detail ? <Link href={homeHref(id)} onClick={() => setOpen(false)}>{labelFor(id)}</Link> : <a href={homeHref(id)} className={active === id ? "is-active" : ""} aria-current={active === id ? "location" : undefined} onClick={() => setOpen(false)}>{labelFor(id)}</a>;
-  function labelFor(id: string) { return links.find(([, value]) => value === id)?.[0] || id; }
-  const contactHref = homeHref("contact");
 
   return (
     <header className={"site-header" + (scrolled ? " is-scrolled" : "")}>
@@ -91,45 +113,63 @@ export function Navigation({ detail = false }: { detail?: boolean }) {
         <div className="brand-cluster">
           <SecretButterfly/>
           {detail ? (
-            <Link className="brand" href="/" onClick={() => setOpen(false)}><span>{"Callista's Archive World"}</span></Link>
+            <Link className="brand" href="/" onClick={close}><span>Callista&apos;s<span className="brand-rest"> Archive World</span></span></Link>
           ) : (
-            <a className="brand" href="#home" onClick={() => setOpen(false)}><span>{"Callista's Archive World"}</span></a>
+            <a className="brand" href="#home" onClick={close}><span>Callista&apos;s<span className="brand-rest"> Archive World</span></span></a>
           )}
         </div>
 
         <nav className={open ? "nav-links open" : "nav-links"} aria-label="Main navigation">
-          {links.map(([,,], index) => <span key={index} className="nav-item">{anchor(links[index][1])}</span>)}
-          <Link href="/certificates" className={"nav-cert" + (pathname.startsWith("/certificates") ? " is-active" : "")} onClick={() => setOpen(false)}>Certificates</Link>
-          {detail && <Link className="mobile-contact" href={contactHref} onClick={() => setOpen(false)}>Let&apos;s Talk!</Link>}
-          {!detail && <a className="mobile-contact" href="#contact" onClick={() => setOpen(false)}>Let&apos;s Talk!</a>}
+          {sections.map(({ id, key }) => (
+            <span key={id} className="nav-item">
+              {detail ? (
+                <Link href={homeHref(id)} onClick={close}>{t(key)}</Link>
+              ) : (
+                <a href={homeHref(id)} className={active === id ? "is-active" : ""} aria-current={active === id ? "location" : undefined} onClick={close}>{t(key)}</a>
+              )}
+            </span>
+          ))}
+          <span className="nav-item">
+            <Link href="/works" className={worksActive ? "is-active" : ""} aria-current={worksActive ? "page" : undefined} onClick={close}>{t("nav.works")}</Link>
+          </span>
+          <span className="nav-item">
+            <Link href="/certificates" className={certsActive ? "is-active" : ""} aria-current={certsActive ? "page" : undefined} onClick={close}>{t("nav.certs")}</Link>
+          </span>
+          <Link className="mobile-contact" href="/#contact" onClick={close}>{t("nav.contact")}</Link>
         </nav>
 
-        {detail ? (
-          <Link className="nav-contact" href={contactHref}>Let&apos;s Talk! <ArrowUpRight size={17}/></Link>
-        ) : (
-          <a className="nav-contact" href="#contact">Let&apos;s Talk! <ArrowUpRight size={17}/></a>
-        )}
-        <button type="button" className="menu-toggle" aria-label={open ? "Close navigation" : "Open navigation"} aria-expanded={open} onClick={() => setOpen(!open)}>
-          {open ? <X/> : <Menu/>}
-        </button>
+        <div className="nav-actions">
+          <LangToggle/>
+          {detail ? (
+            <Link className="nav-contact" href="/#contact">{t("nav.contact")} <ArrowUpRight size={17}/></Link>
+          ) : (
+            <a className="nav-contact" href="#contact">{t("nav.contact")} <ArrowUpRight size={17}/></a>
+          )}
+          <button type="button" className="menu-toggle" aria-label={open ? t("nav.menuClose") : t("nav.menuOpen")} aria-expanded={open} onClick={() => setOpen(!open)}>
+            {open ? <X/> : <Menu/>}
+          </button>
+        </div>
       </div>
 
-      <AnimatePresence>
-        {open && (
-          <motion.div className="mobile-menu" initial={reduce ? false : { opacity: 0, y: -12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} transition={{ duration: 0.24 }}>
-            {links.map(([label, id], index) => (
-              detail
-                ? <Link key={id} href={homeHref(id)} onClick={() => setOpen(false)}><span>{String(index + 1).padStart(2, "0")}</span>{label}<ArrowUpRight size={18}/></Link>
-                : <a key={id} href={homeHref(id)} onClick={() => setOpen(false)}><span>{String(index + 1).padStart(2, "0")}</span>{label}<ArrowUpRight size={18}/></a>
+      {open && (
+        <>
+          <div className="mobile-menu">
+            {sections.map(({ id, key }, index) => (
+              detail ? (
+                <Link key={id} href={homeHref(id)} onClick={close}><span>{String(index + 1).padStart(2, "0")}</span>{t(key)}<ArrowUpRight size={18}/></Link>
+              ) : (
+                <a key={id} href={homeHref(id)} onClick={close}><span>{String(index + 1).padStart(2, "0")}</span>{t(key)}<ArrowUpRight size={18}/></a>
+              )
             ))}
-            <Link href="/certificates" onClick={() => setOpen(false)}><span>06</span>Certificates<ArrowUpRight size={18}/></Link>
-            {detail ? <Link href={contactHref} className="mobile-contact" onClick={() => setOpen(false)}>Let&apos;s Talk! <ArrowUpRight size={18}/></Link> : <a href="#contact" className="mobile-contact" onClick={() => setOpen(false)}>Let&apos;s Talk! <ArrowUpRight size={18}/></a>}
-          </motion.div>
-        )}
-      </AnimatePresence>
+            <Link href="/works" onClick={close}><span>04</span>{t("nav.works")}<ArrowUpRight size={18}/></Link>
+            <Link href="/certificates" onClick={close}><span>05</span>{t("nav.certs")}<ArrowUpRight size={18}/></Link>
+            <Link href={detail ? "/#contact" : "#contact"} className="mobile-contact" onClick={close}>{t("nav.contact")} <ArrowUpRight size={18}/></Link>
+          </div>
+          <button type="button" className="menu-scrim" aria-label={t("nav.menuClose")} onClick={close}/>
+        </>
+      )}
 
-      {!detail && open && <button type="button" className="menu-scrim" aria-label="Close navigation" onClick={() => setOpen(false)}/>}
-      <motion.span className="scroll-progress" style={{ scaleX: progress }} aria-hidden="true"/>
+      <span ref={progressRef} className="scroll-progress" aria-hidden="true"/>
     </header>
   );
 }

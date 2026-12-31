@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from "react";
 
 type RevealVariant = "up" | "left" | "right" | "zoom";
 
-export function Reveal({ children, variant = "up", delay = 0, duration = 0.55, className, amount = 0.12 }: {
+export function Reveal({ children, variant = "up", delay = 0, duration = 0.55, className, amount = 0.1 }: {
   children: React.ReactNode;
   variant?: RevealVariant;
   delay?: number;
@@ -22,11 +22,9 @@ export function Reveal({ children, variant = "up", delay = 0, duration = 0.55, c
       return;
     }
     const observer = new IntersectionObserver(entries => {
-      if (entries[0]?.isIntersecting) {
-        setShown(true);
-        observer.disconnect();
-      }
-    }, { threshold: amount, rootMargin: "0px 0px -4% 0px" });
+      const entry = entries[0];
+      if (entry) setShown(entry.isIntersecting);
+    }, { threshold: amount, rootMargin: "2% 0px -4% 0px" });
     observer.observe(el);
     return () => observer.disconnect();
   }, [amount]);

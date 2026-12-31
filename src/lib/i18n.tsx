@@ -50,7 +50,9 @@ const id = {
   "journey.title": "Perjalanan",
   "journey.note": "setiap bab mengajarkan hal baru",
   "journey.chapters": "{n} bab",
-  "journey.moments": "{n} momen terdokumentasi",
+  "journey.worksCount": "{n} karya terkait",
+  "journey.start": "Mulai",
+  "journey.now": "Sekarang",
   "journey.explore": "Jelajahi koleksi",
   "journey.related": "Lihat karya terkait",
 
@@ -196,7 +198,9 @@ const en: Record<keyof typeof id, string> = {
   "journey.title": "Journey",
   "journey.note": "every chapter taught me something new",
   "journey.chapters": "{n} chapters",
-  "journey.moments": "{n} moments documented",
+  "journey.worksCount": "{n} linked works",
+  "journey.start": "Start",
+  "journey.now": "Now",
   "journey.explore": "Explore the collection",
   "journey.related": "See related works",
 

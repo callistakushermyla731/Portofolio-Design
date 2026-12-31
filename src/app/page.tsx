@@ -18,7 +18,7 @@ export default async function Home() {
   return (
     <>
       <Navigation/>
-      <main id="main">
+      <main id="main" className="home-main">
         <Hero profile={profile} stats={stats}/>
         <About profile={profile} worksCount={published.length}/>
         <Journey profile={profile} projects={published}/>

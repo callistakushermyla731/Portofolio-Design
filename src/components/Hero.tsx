@@ -47,10 +47,10 @@ export function Hero({ profile, stats }: { profile: Profile; stats?: { works: nu
   return (
     <section id="home" className="hero" ref={heroRef}>
       <div className="hero-bg-grid" aria-hidden="true"/>
-      <div className="hero-blob hero-blob-a" aria-hidden="true"/>
-      <div className="hero-blob hero-blob-b" aria-hidden="true"/>
+      <div className="hero-blob hero-blob-a" aria-hidden="true" data-parallax="0.06"/>
+      <div className="hero-blob hero-blob-b" aria-hidden="true" data-parallax="0.12"/>
       <div className="hero-halftone" aria-hidden="true"/>
-      <span className="hero-ghost" aria-hidden="true">CREATE</span>
+      <span className="hero-ghost" aria-hidden="true" data-parallax="0.16">CREATE</span>
 
       <div className="hero-inner">
         <motion.div className="hero-copy" style={{ y: copyY }}>

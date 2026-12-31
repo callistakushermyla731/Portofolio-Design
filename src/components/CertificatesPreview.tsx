@@ -18,45 +18,42 @@ export function CertificatesPreview({ certificates }: { certificates: Certificat
       <div className="cert-dots" aria-hidden="true"/>
       <Sparkle className="cert-deco cert-deco-a"/>
       <Sparkle className="cert-deco cert-deco-b"/>
-      <span className="cert-ghost" aria-hidden="true">PROUD</span>
+      <span className="cert-ghost" aria-hidden="true" data-parallax="0.14">PROUD</span>
       <div className="cert-inner">
         <div className="works-heading-row">
           <Reveal variant="left">
             <p className="section-tag">✦ {t("certs.tag")}</p>
             <h2 className="section-title">{t("certs.title")}<span className="heading-dot">.</span></h2>
           </Reveal>
-          <Reveal variant="right" delay={0.08}>
-            <p className="section-copy works-intro">{t("certs.previewCopy")}</p>
+          <Reveal variant="right" delay={0.08} className="preview-side">
+            <p className="section-copy works-intro">{preview.length > 0 ? t("certs.previewCopy") : countLabel}</p>
+            {preview.length > 0 && (
+              <Link href="/certificates" className="button primary preview-cta">
+                {t("certs.seeAll")} <span className="button-count">{certificates.length}</span> <ArrowUpRight size={17}/>
+              </Link>
+            )}
           </Reveal>
         </div>
 
         {preview.length > 0 ? (
-          <>
-            <div className="certs-grid">
-              {preview.map((certificate, index) => (
-                <Reveal key={certificate.id} variant="up" delay={Math.min(index, 3) * 0.06} className="cert-cell">
-                  <Link href="/certificates" className={"cert-tilt cert-card cert-tint-" + (index % 4)} aria-label={t("certs.openAria", { title: certificate.title })}>
-                    <span className="cert-tape" aria-hidden="true"/>
-                    <span className="cert-num">{String(index + 1).padStart(2, "0")}</span>
-                    <span className="cert-image">
-                      <img src={certificate.image} alt={certificate.title} loading="lazy" decoding="async"/>
-                    </span>
-                    <span className="cert-info">
-                      <strong>{certificate.title}</strong>
-                      <span>{[certificate.issuer, certificate.date].filter(Boolean).join(" · ") || t("certs.fallback")}</span>
-                    </span>
-                    <span className="cert-zoom">{t("certs.seeAll")} <ArrowUpRight size={15}/></span>
-                  </Link>
-                </Reveal>
-              ))}
-            </div>
-            <div className="works-more">
-              <Link href="/certificates" className="button primary">
-                {t("certs.seeAll")} <span className="button-count">{certificates.length}</span> <ArrowUpRight size={17}/>
-              </Link>
-              <p className="hand-note">{countLabel}</p>
-            </div>
-          </>
+          <div className="certs-grid preview-grid">
+            {preview.map((certificate, index) => (
+              <Reveal key={certificate.id} variant="up" delay={index * 0.07} className="cert-cell">
+                <Link href="/certificates" className={"cert-tilt cert-card cert-tint-" + (index % 4)} aria-label={t("certs.openAria", { title: certificate.title })}>
+                  <span className="cert-tape" aria-hidden="true"/>
+                  <span className="cert-num">{String(index + 1).padStart(2, "0")}</span>
+                  <span className="cert-image">
+                    <img src={certificate.image} alt={certificate.title} loading="lazy" decoding="async"/>
+                  </span>
+                  <span className="cert-info">
+                    <strong>{certificate.title}</strong>
+                    <span>{[certificate.issuer, certificate.date].filter(Boolean).join(" · ") || t("certs.fallback")}</span>
+                  </span>
+                  <span className="cert-zoom">{t("certs.seeAll")} <ArrowUpRight size={15}/></span>
+                </Link>
+              </Reveal>
+            ))}
+          </div>
         ) : (
           <Reveal variant="up">
             <div className="cert-preview-empty">

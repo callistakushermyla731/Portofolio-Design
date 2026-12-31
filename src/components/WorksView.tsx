@@ -5,10 +5,9 @@ import type { Profile, Project } from "@/lib/types";
 import { useLang } from "@/lib/i18n";
 import { Navigation } from "./Navigation";
 import { WorksGallery } from "./WorksGallery";
-import { Footer } from "./Sections";
 import { Sparkle } from "./Decor";
 
-export function WorksView({ profile, projects }: { profile: Profile; projects: Project[] }) {
+export function WorksView({ projects }: { profile: Profile; projects: Project[] }) {
   const { t } = useLang();
   const count = projects.length;
   return (
@@ -32,7 +31,6 @@ export function WorksView({ profile, projects }: { profile: Profile; projects: P
           <WorksGallery projects={projects}/>
         </div>
       </main>
-      <Footer profile={profile} detail/>
     </>
   );
 }

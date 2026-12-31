@@ -53,22 +53,34 @@ export function Navigation({ detail = false }: { detail?: boolean }) {
   const { t } = useLang();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [hidden, setHidden] = useState(false);
   const [active, setActive] = useState("home");
   const pathname = usePathname();
   const progressRef = useRef<HTMLSpanElement>(null);
+  const openRef = useRef(false);
+  const lastY = useRef(0);
   const close = () => setOpen(false);
+
+  useEffect(() => { openRef.current = open; }, [open]);
 
   useEffect(() => {
     let raf = 0;
     const update = () => {
       raf = 0;
       const root = document.documentElement;
+      const y = Math.max(0, window.scrollY || root.scrollTop);
       const max = root.scrollHeight - root.clientHeight;
-      const progress = max > 0 ? Math.min(1, root.scrollTop / max) : 0;
+      const progress = max > 0 ? Math.min(1, y / max) : 0;
       if (progressRef.current) progressRef.current.style.transform = `scaleX(${progress})`;
-      setScrolled(root.scrollTop > 24);
+      setScrolled(y > 24);
+      const delta = y - lastY.current;
+      lastY.current = y;
+      if (openRef.current) { setHidden(false); return; }
+      if (y > 160 && delta > 5) setHidden(true);
+      else if (delta < -5 || y <= 90) setHidden(false);
     };
     const onScroll = () => { if (!raf) raf = requestAnimationFrame(update); };
+    lastY.current = window.scrollY || document.documentElement.scrollTop || 0;
     update();
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll);
@@ -79,7 +91,11 @@ export function Navigation({ detail = false }: { detail?: boolean }) {
     };
   }, []);
 
-  useEffect(() => { setOpen(false); }, [pathname]);
+  useEffect(() => {
+    setOpen(false);
+    setHidden(false);
+    lastY.current = 0;
+  }, [pathname]);
 
   useEffect(() => {
     if (detail) return;
@@ -108,7 +124,7 @@ export function Navigation({ detail = false }: { detail?: boolean }) {
   const homeHref = (id: string) => (detail ? "/#" + id : "#" + id);
 
   return (
-    <header className={"site-header" + (scrolled ? " is-scrolled" : "")}>
+    <header className={"site-header" + (scrolled ? " is-scrolled" : "") + (hidden && !open ? " is-hidden" : "")}>
       <div className="nav-inner">
         <div className="brand-cluster">
           <SecretButterfly/>
@@ -152,21 +168,7 @@ export function Navigation({ detail = false }: { detail?: boolean }) {
       </div>
 
       {open && (
-        <>
-          <div className="mobile-menu">
-            {sections.map(({ id, key }, index) => (
-              detail ? (
-                <Link key={id} href={homeHref(id)} onClick={close}><span>{String(index + 1).padStart(2, "0")}</span>{t(key)}<ArrowUpRight size={18}/></Link>
-              ) : (
-                <a key={id} href={homeHref(id)} onClick={close}><span>{String(index + 1).padStart(2, "0")}</span>{t(key)}<ArrowUpRight size={18}/></a>
-              )
-            ))}
-            <Link href="/works" onClick={close}><span>04</span>{t("nav.works")}<ArrowUpRight size={18}/></Link>
-            <Link href="/certificates" onClick={close}><span>05</span>{t("nav.certs")}<ArrowUpRight size={18}/></Link>
-            <Link href={detail ? "/#contact" : "#contact"} className="mobile-contact" onClick={close}>{t("nav.contact")} <ArrowUpRight size={18}/></Link>
-          </div>
-          <button type="button" className="menu-scrim" aria-label={t("nav.menuClose")} onClick={close}/>
-        </>
+        <button type="button" className="menu-scrim" aria-label={t("nav.menuClose")} onClick={close}/>
       )}
 
       <span ref={progressRef} className="scroll-progress" aria-hidden="true"/>

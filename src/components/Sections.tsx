@@ -8,7 +8,6 @@ import { localizeProfile, useLang } from "@/lib/i18n";
 import { notify } from "./ToastHost";
 import { BrandMark, Butterfly, DoodleArrow, Flower, Sparkle, Squiggle } from "./Decor";
 import { Reveal } from "./Reveal";
-import { TiltCard } from "./TiltCard";
 
 export function About({ profile, worksCount = 0 }: { profile: Profile; worksCount?: number }) {
   const { t, lang } = useLang();
@@ -16,8 +15,8 @@ export function About({ profile, worksCount = 0 }: { profile: Profile; worksCoun
   return (
     <section id="about" className="about section-pad">
       <div className="about-stripe" aria-hidden="true"/>
-      <DoodleArrow className="about-arrow"/>
-      <span className="about-ghost" aria-hidden="true">ME</span>
+      <DoodleArrow className="about-arrow" data-parallax="0.07"/>
+      <span className="about-ghost" aria-hidden="true" data-parallax="0.15">ME</span>
       <div className="about-layout">
         <Reveal variant="left" className="about-visual">
           <div className="about-picture">
@@ -71,70 +70,91 @@ export function About({ profile, worksCount = 0 }: { profile: Profile; worksCoun
 
 export function Journey({ profile, projects }: { profile: Profile; projects: Project[] }) {
   const { t } = useLang();
-  const totalDocs = profile.experiences.reduce((sum, item) => sum + (item.documentation?.length || 0), 0);
+  const roadRef = useRef<HTMLDivElement>(null);
+  const [live, setLive] = useState(false);
+  const linkedCount = new Set(
+    profile.experiences
+      .flatMap(item => item.projectSlugs)
+      .filter(slug => projects.some(project => project.slug === slug))
+  ).size;
+
+  useEffect(() => {
+    const el = roadRef.current;
+    if (!el) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setLive(true);
+      return;
+    }
+    const observer = new IntersectionObserver(entries => {
+      const entry = entries[0];
+      if (entry) setLive(entry.isIntersecting);
+    }, { threshold: 0.18 });
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
 
   return (
     <section id="journey" className="journey section-pad">
       <div className="journey-grid-bg" aria-hidden="true"/>
-      <span className="journey-route" aria-hidden="true"/>
-      <div className="journey-heading-row">
-        <Reveal variant="left">
-          <p className="section-tag">✦ {t("journey.tag")}</p>
-          <h2 className="section-title">{t("journey.title")}<span className="heading-dot">.</span></h2>
-        </Reveal>
-        <Reveal variant="right" delay={0.12}>
-          <div className="journey-summary">
-            <span className="hand-note">{t("journey.note")}</span>
-            <div className="journey-counts">
-              <span><strong>{profile.experiences.length}</strong>{t("journey.chapters", { n: "" })}</span>
-              <span><strong>{totalDocs}</strong>{t("journey.moments", { n: "" })}</span>
+      <span className="journey-route" aria-hidden="true" data-parallax="0.12"/>
+      <div className="journey-shell">
+        <div className="journey-heading-row">
+          <Reveal variant="left">
+            <p className="section-tag">✦ {t("journey.tag")}</p>
+            <h2 className="section-title">{t("journey.title")}<span className="heading-dot">.</span></h2>
+          </Reveal>
+          <Reveal variant="right" delay={0.12}>
+            <div className="journey-summary">
+              <span className="hand-note">{t("journey.note")}</span>
+              <div className="journey-counts">
+                <span><strong>{profile.experiences.length}</strong>{t("journey.chapters", { n: "" })}</span>
+                <span><strong>{linkedCount}</strong>{t("journey.worksCount", { n: "" })}</span>
+              </div>
             </div>
-          </div>
-        </Reveal>
-      </div>
+          </Reveal>
+        </div>
 
-      <div className="journey-grid">
-        {profile.experiences.map((experience, index) => {
-          const collection = collections.find(item => item.match({ organization: experience.name }));
-          const linked = projects.filter(project => experience.projectSlugs.includes(project.slug));
-          const shots = [
-            ...(experience.documentation || []).map((src, docIndex) => ({ src, alt: `${experience.name} ${docIndex + 1}` })),
-            ...linked.filter(project => project.media[0]).map(project => ({ src: project.media[0].src, alt: project.title })),
-          ].slice(0, 3);
-          return (
-            <Reveal key={experience.name} variant="up" delay={Math.min(index, 3) * 0.07} className="journey-cell">
-              <TiltCard className="journey-tilt">
-                <article className={"journey-card accent-" + (index % 4)}>
-                  <header className="journey-card-head">
-                    <span className="journey-index">{String(index + 1).padStart(2, "0")}</span>
-                    <span className="journey-year">{experience.year}</span>
-                  </header>
-                  <p className="journey-role">{experience.role}</p>
-                  <h3>{experience.name}</h3>
-                  <p className="journey-desc">{experience.description}</p>
-                  {shots.length > 0 && (
-                    <div className="journey-docs">
-                      {shots.map(shot => (
-                        <span key={shot.src + shot.alt} className="journey-doc">
-                          <img src={shot.src} alt={shot.alt} loading="lazy"/>
-                        </span>
-                      ))}
-                    </div>
-                  )}
-                  {collection ? (
-                    <Link className="journey-link" href={`/works?collection=${collection.id}#works-archive`}>
-                      {t("journey.explore")} <ArrowRight size={17}/>
-                    </Link>
-                  ) : (
-                    <Link className="journey-link" href="/works">
-                      {t("journey.related")} <ArrowRight size={17}/>
-                    </Link>
-                  )}
-                </article>
-              </TiltCard>
-            </Reveal>
-          );
-        })}
+        <div ref={roadRef} className={"journey-road" + (live ? " is-live" : "")}>
+          <div className="journey-flags" aria-hidden="true">
+            <span className="journey-flag journey-flag-start">✦ {t("journey.start")}</span>
+            <span className="journey-flag journey-flag-end">{t("journey.now")} ✦</span>
+          </div>
+          <div className="journey-track" aria-hidden="true">
+            <span className="journey-track-fill"/>
+            <span className="journey-runner"><i/></span>
+          </div>
+          <ol className="journey-stops">
+            {profile.experiences.map((experience, index) => {
+              const collection = collections.find(item => item.match({ organization: experience.name }));
+              const step = String(index + 1).padStart(2, "0");
+              return (
+                <li key={experience.name} className="journey-stop">
+                  <Reveal variant="up" delay={index * 0.09} className="journey-stop-in">
+                    <span className="journey-node" aria-hidden="true"><Sparkle/></span>
+                    <article className={"journey-card accent-" + (index % 4)}>
+                      <header className="journey-card-head">
+                        <span className="journey-index">{step}</span>
+                        <span className="journey-year">{experience.year}</span>
+                      </header>
+                      <p className="journey-role">{experience.role}</p>
+                      <h3>{experience.name}</h3>
+                      <p className="journey-desc">{experience.description}</p>
+                      {collection ? (
+                        <Link className="journey-link" href={`/works?collection=${collection.id}#works-archive`}>
+                          {t("journey.explore")} <ArrowRight size={17}/>
+                        </Link>
+                      ) : (
+                        <Link className="journey-link" href="/works">
+                          {t("journey.related")} <ArrowRight size={17}/>
+                        </Link>
+                      )}
+                    </article>
+                  </Reveal>
+                </li>
+              );
+            })}
+          </ol>
+        </div>
       </div>
     </section>
   );
@@ -194,7 +214,7 @@ export function Contact({ profile }: { profile: Profile }) {
       <div className="contact-wave" aria-hidden="true"/>
       <Butterfly className="contact-butterfly contact-butterfly-a"/>
       <Butterfly className="contact-butterfly contact-butterfly-b"/>
-      <span className="contact-ghost" aria-hidden="true">SAY HI</span>
+      <span className="contact-ghost" aria-hidden="true" data-parallax="0.14">SAY HI</span>
       <div className="contact-window">
         <div className="window-bar">
           <div className="window-dots" aria-hidden="true"><span/><span/><span/></div>

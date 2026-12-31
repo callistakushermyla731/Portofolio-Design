@@ -5,10 +5,9 @@ import type { Certificate, Profile } from "@/lib/types";
 import { useLang } from "@/lib/i18n";
 import { Navigation } from "./Navigation";
 import { CertificateGallery } from "./CertificateGallery";
-import { Footer } from "./Sections";
 import { Sparkle } from "./Decor";
 
-export function CertificatesView({ profile, certificates }: { profile: Profile; certificates: Certificate[] }) {
+export function CertificatesView({ certificates }: { profile: Profile; certificates: Certificate[] }) {
   const { t } = useLang();
   const count = certificates.length;
   return (
@@ -32,10 +31,11 @@ export function CertificatesView({ profile, certificates }: { profile: Profile; 
               <span className="cert-count-badge"><Sparkle/>{t(count === 1 ? "certs.countOne" : "certs.countMany", { n: count })}</span>
             </div>
           </header>
-          <CertificateGallery certificates={certificates}/>
+          <div className="certs-archive">
+            <CertificateGallery certificates={certificates}/>
+          </div>
         </div>
       </main>
-      <Footer profile={profile} detail/>
     </>
   );
 }
